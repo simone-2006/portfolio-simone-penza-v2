@@ -1,5 +1,6 @@
 import { useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import NavbarButton from "../ui/NavbarButton";
+import Logo from "../ui/Logo";
 import { pagesContext } from "../../context/appContext";
 import { motion } from "motion/react";
 import { Menu, Moon, Sun, X } from "lucide-react";
@@ -208,6 +209,8 @@ export default function Navbar({ hideSections = false, onHome }) {
             className={`page-gutter sticky top-0 z-50 flex items-center justify-between border-b border-accent py-3 backdrop-blur-sm sm:py-5 ${menuOpen ? "bg-primary" : "bg-primary/80"}`}
         >
             <motion.a href="#about"
+                aria-label="Simone Penza, torna all'inizio"
+                className="-my-1 inline-flex items-center py-1 text-text"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 }}
@@ -216,9 +219,7 @@ export default function Navbar({ hideSections = false, onHome }) {
                     scrollToSection("about");
                 }}
             >
-                <p className="text-sm tracking-wide uppercase font-semibold text-text">
-                    Simone Penza
-                </p>
+                <Logo className="h-5 w-auto sm:h-6" />
             </motion.a>
             <div className="flex items-center gap-4">
                 <div className="hidden lg:flex items-center gap-5">
