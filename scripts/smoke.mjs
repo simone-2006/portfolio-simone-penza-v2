@@ -145,6 +145,86 @@ check("marquee", async ({ open }) => {
     assert(anim === "none", `animazione nastro: ${anim}`);
 });
 
+
+const previewTitle = (page) =>
+    page.$eval("aside[data-project-preview] [data-preview-title]", (el) => el.textContent.trim());
+
+check("index-rows", async ({ open }) => {
+    const page = await open("/");
+    const rows = await page.$$eval("#skills li[data-project]", (els) =>
+        els.map((li) => ({
+            n: li.querySelector("[data-n]")?.textContent.trim(),
+            name: li.querySelector("[data-name]")?.textContent.trim(),
+            blurb: li.querySelector("[data-blurb]")?.textContent.trim(),
+            status: li.querySelector("[data-status]")?.textContent.trim(),
+        })),
+    );
+    assert(rows.length === 11, `${rows.length} righe`);
+    rows.forEach((r, i) => {
+        assert(r.n === String(i + 1).padStart(2, "0"), `riga ${i}: numero ${r.n}`);
+        assert(r.name && r.blurb && r.status, `riga ${i} incompleta: ${JSON.stringify(r)}`);
+    });
+});
+
+check("index-desktop", async ({ open }) => {
+    const page = await open("/");
+    assert(!(await page.$('[aria-roledescription="carousel"]')), "il carosello esiste ancora");
+    await page.hover('#skills li[data-project="flowmoney"] button');
+    assert((await previewTitle(page)) === "Flowmoney", `anteprima: ${await previewTitle(page)}`);
+    const alt = await page.$eval("aside[data-project-preview] img", (el) => el.alt);
+    assert(alt === "Anteprima del progetto Flowmoney", `alt: ${alt}`);
+});
+
+check("index-keyboard", async ({ open }) => {
+    const page = await open("/");
+    await page.focus('#skills li[data-project="react-task"] button');
+    for (let i = 0; i < 20; i++) {
+        const id = await page.evaluate(() => document.activeElement.closest("li[data-project]")?.dataset.project);
+        if (id === "nms26") break;
+        await page.keyboard.press("Tab");
+    }
+    const focused = await page.evaluate(() => ({
+        id: document.activeElement.closest("li[data-project]")?.dataset.project,
+        outline: getComputedStyle(document.activeElement).outlineStyle,
+    }));
+    assert(focused.id === "nms26", `focus su ${focused.id}`);
+    assert(focused.outline !== "none", "focus non visibile");
+    assert((await previewTitle(page)) === "NMS26", `anteprima: ${await previewTitle(page)}`);
+});
+
+check("index-mobile", async ({ open }) => {
+    const page = await open("/", { width: 375 });
+    const asideVisible = await page.$eval("aside[data-project-preview]", (el) => el.offsetParent !== null).catch(() => false);
+    assert(!asideVisible, "pannello laterale visibile su mobile");
+    const btn = (id) => `#skills li[data-project="${id}"] button`;
+    await page.click(btn("dropeasy"));
+    assert((await page.getAttribute(btn("dropeasy"), "aria-expanded")) === "true", "dropeasy non espansa");
+    const link = await page.$eval('#skills li[data-project="dropeasy"] a', (a) => [a.textContent.trim(), a.href]);
+    assert(link[0].startsWith("Apri su GitHub") && link[1] === "https://github.com/simone-2006/dropeasy", `link: ${link}`);
+    await page.click(btn("react-task"));
+    assert((await page.getAttribute(btn("dropeasy"), "aria-expanded")) === "false", "dropeasy resta espansa");
+});
+
+check("preview-fallback", async ({ open }) => {
+    const page = await open("/");
+    await page.hover('#skills li[data-project="ollama-chatbot"] button');
+    const info = await page.$eval("aside[data-project-preview]", (el) => ({
+        img: Boolean(el.querySelector("img")),
+        family: getComputedStyle(el.querySelector("[data-fallback-name]") ?? el).fontFamily,
+    }));
+    assert(!info.img, "c'è un'immagine per un progetto senza screenshot");
+    assert(info.family.includes("Playfair"), `font del nome: ${info.family}`);
+});
+
+check("index-dark-contrast", async ({ open }) => {
+    const page = await open("/", { theme: "dark" });
+    await page.hover('#skills li[data-project="flowmoney"] button');
+    const colors = await page.$eval('#skills li[data-project="flowmoney"] button', (b) =>
+        [...b.querySelectorAll("*")].map((el) => getComputedStyle(el).color),
+    );
+    assert(!colors.includes("rgb(196, 165, 116)"), "testo in accent-secondary sulla riga attiva");
+});
+
 // ---------------------------------------------------------------- runner
 
 async function waitForServer() {
@@ -184,6 +264,7 @@ try {
                 colorScheme: theme,
                 reducedMotion,
             });
+            page.setDefaultTimeout(3000);
             page.errors = [];
             page.on("pageerror", (e) => page.errors.push(e.message));
             page.on("console", (m) => {

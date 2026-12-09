@@ -143,6 +143,7 @@ export const projects = [
         title: "Questo sito",
         blurb: "Il mio portfolio: quello che stai guardando. React, Vite e Tailwind.",
         status: "Online",
+        stack: "React · Vite · Tailwind CSS",
         github: "https://github.com/simone-2006/portfolio-simone-penza-v2",
         image: "portfolio_anteprima.png",
     },
@@ -152,6 +153,7 @@ export const projects = [
         title: "React task",
         blurb: "Organizzo le attività in tre colonne: Todo, Doing, Done.",
         status: "Online",
+        stack: "React · Vite",
         github: "https://github.com/simone-2006/react-task",
         image: "react_task_anteprima.png",
     },
@@ -161,6 +163,7 @@ export const projects = [
         title: "Flowmoney",
         blurb: "Tengo traccia delle uscite. Demo solo frontend. Progetto reale: Database supabase.",
         status: "Demo",
+        stack: "React · Supabase",
         github: "https://github.com/simone-2006/flowmoney-demo/tree/main",
         image: "flowmoney_anteprima.png",
     },
@@ -170,6 +173,7 @@ export const projects = [
         title: "Dashboard auto",
         blurb: "Gestisco scadenze e parco macchine aziendale su database SQL con Docker.",
         status: "Demo",
+        stack: "SQL · Docker",
         github: "https://github.com/simone-2006/demo-dashboard-auto",
         image: "demo_dashboard_auto_anteprima.png",
     },
@@ -179,6 +183,7 @@ export const projects = [
         title: "Dropeasy",
         blurb: "Passo file dal telefono al PC. React, Vite e Python.",
         status: "Online",
+        stack: "React · Vite · Python",
         github: "https://github.com/simone-2006/dropeasy",
     },
     {
@@ -187,6 +192,7 @@ export const projects = [
         title: "NMS26",
         blurb: "Monitoro la LAN: dispositivi, ping, latenza e storico up/down.",
         status: "Locale",
+        stack: "Rete · Monitoraggio",
         github: "https://github.com/simone-2006/NMS26",
         image: "NMS26_anteprima.png",
     },
@@ -196,6 +202,7 @@ export const projects = [
         title: "Ollama chatbot",
         blurb: "Chatto con un modello Ollama in locale. React e Vite.",
         status: "Locale",
+        stack: "React · Vite · Ollama",
         github: "https://github.com/simone-2006/ollama-chatbot",
     },
     {
@@ -204,6 +211,7 @@ export const projects = [
         title: "Contacts Simone",
         blurb: "Ho creato una pagina contatti collegata a un QR code, da aprire al volo.",
         status: "Online",
+        stack: "HTML · CSS · QR code",
         github: "https://github.com/simone-2006/contacts-simone",
     },
     {
@@ -212,6 +220,7 @@ export const projects = [
         title: "Ticketing Easy",
         blurb: "Trasformo le email in ticket di help desk. React, TypeScript ed Express.",
         status: "Demo",
+        stack: "React · TypeScript · Express",
         github: "https://github.com/simone-2006/ticketing-easy",
     },
     {
@@ -220,6 +229,7 @@ export const projects = [
         title: "Nexo ERP",
         blurb: "Sto costruendo una piattaforma operativa: CRM, ordini, magazzino e acquisti. Next.js e PostgreSQL.",
         status: "In sviluppo",
+        stack: "Next.js · PostgreSQL",
         github: "https://github.com/simone-2006/Nexo-ERP",
     },
     {
@@ -228,6 +238,7 @@ export const projects = [
         title: "Family Plan",
         blurb: "Ho realizzato un planner di famiglia: calendario, attività e liste condivise. PWA senza account.",
         status: "Demo",
+        stack: "PWA",
         github: "https://github.com/simone-2006/family-plan",
     },
 ];
