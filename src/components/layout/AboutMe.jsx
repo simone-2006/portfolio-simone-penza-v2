@@ -43,7 +43,7 @@ export default function AboutMe() {
                     width="640"
                     height="640"
                     fetchPriority="high"
-                    className="size-28 rounded border border-border-color bg-surface object-cover sm:size-36 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:size-44 lg:self-center xl:size-52"
+                    className="size-36 rounded border border-border-color bg-surface object-cover sm:size-48 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:size-44 lg:self-center xl:size-64 2xl:size-72"
                 />
 
                 <p className="max-w-[60ch] text-lg leading-relaxed text-text-secondary sm:text-xl lg:col-start-1">
