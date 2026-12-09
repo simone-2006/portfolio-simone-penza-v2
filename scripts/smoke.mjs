@@ -277,7 +277,15 @@ check("photo", async ({ open, assert }) => {
     for (const width of [1280, 1024, 375]) {
         const page = await open("/", { width });
         const img = page.locator("#about img[data-portrait]");
-        const info = await img.evaluate((el) => ({ alt: el.alt, natural: el.naturalWidth, complete: el.complete }));
+        const info = await img.evaluate((el) => ({
+            alt: el.alt,
+            natural: el.naturalWidth,
+            complete: el.complete,
+            src: el.currentSrc,
+            border: getComputedStyle(el).borderTopWidth,
+        }));
+        assert(info.src.endsWith("/simone-penza.webp"), `${width}px foto non scontornata: ${info.src}`);
+        assert(info.border === "0px", `${width}px la foto scontornata ha la cornice`);
         assert(info.alt === "Simone Penza", `${width}px alt: ${info.alt}`);
         assert(info.complete && info.natural > 0, `${width}px foto non caricata`);
         const box = await img.boundingBox();
