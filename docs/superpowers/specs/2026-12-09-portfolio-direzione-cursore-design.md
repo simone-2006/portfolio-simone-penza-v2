@@ -56,10 +56,10 @@ sezione restano `about`, `skills`, `experience`, `contacts` per non rompere i li
    - `h1` "Simone Penza" su una riga sola su desktop, in `serif` 600, dimensione fluida fino a circa
      150px a 1200px di larghezza (clamp), su due righe sotto ~640px. Cursore in `accent` subito dopo la
      "a", lampeggiante; fermo con `prefers-reduced-motion`. Il cursore è `aria-hidden`.
-   - Sotto, una riga in `sans` (circa 21px, `text-secondary`): frase breve su chi è, con "Lissone, MB"
-     in `accent-secondary`. Testo da confermare (vedi Domande aperte).
-   - Il testo `answerFirst` resta nel DOM per SEO e lettori di schermo; visivamente può diventare la
-     riga sotto il nome oppure un paragrafo `body-sm` più in basso nell'hero (scelta del builder).
+   - Sotto, in `sans` (circa 19–21px, `text-secondary`, massimo ~60 caratteri per riga) la frase attuale
+     `profile.answerFirst`: "Sono un tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di …".
+     Deciso da Simone il 2026-12-09. `role`, `bio` e la riga luogo/lingue/aggiornamento attuali escono
+     dall'hero: le informazioni restano nella riga di stato e nei dati strutturati.
 2. **Riga di stato** (parte dell'hero): quattro celle divise da filetti `border-color`, filetto
    superiore in `text`. Etichetta piccola `muted` + valore in `serif` 21px:
    - Lavoro a → "Infopad, Milano"
@@ -78,15 +78,20 @@ sezione restano `about`, `skills`, `experience`, `contacts` per non rompere i li
      da tastiera; il focus aggiorna l'anteprima come l'hover.
    - Sotto 1024px: niente pannello; la riga attiva (tap o focus) si espande e mostra l'anteprima sotto
      di sé, una sola alla volta, con un pulsante "Apri su GitHub".
-   - Sostituisce il carosello attuale. Il nastro scorrevole delle skill viene tolto (vedi Domande
-     aperte); le tecnologie restano visibili nell'anteprima di ogni progetto e nel Percorso.
+   - Sostituisce il carosello attuale. Il nastro scorrevole delle skill **resta** (deciso da Simone):
+     si sposta come striscia a tutta larghezza tra la riga di stato e l'indice dei progetti, con lo
+     stesso componente e le stesse regole di `prefers-reduced-motion` di oggi.
    - Serve un campo `stack` breve per ogni progetto in `site.js` (ricavato dalle descrizioni attuali).
 4. **Percorso (`#experience`)**: le 4 voci esistenti con `ExperienceCard`, ma su due colonne da 1024px
    (periodo e titolo a sinistra, sottosezioni a destra) per non lasciare metà schermo vuota. Contenuti
    invariati.
-5. **FAQ (`#faq`)**: vedi Domande aperte.
+5. **FAQ**: tolte dalla pagina (deciso da Simone). Le domande e risposte restano solo nei dati
+   strutturati: JSON-LD `FAQPage` in `index.html` (aggiornato con le 4 FAQ di `site.js`), più
+   `public/index.md` e `public/llms.txt`. Nessuna voce FAQ in navbar; `#faq` sparisce dai link.
 6. **Contatti (`#contacts`)**: CV con anteprima e download, email, telefono, LinkedIn, GitHub,
-   Instagram. Il form: vedi Domande aperte.
+   Instagram. **Il form contatti viene tolto** (deciso da Simone): si rimuovono `ContactForm`,
+   la dipendenza `@emailjs/browser`, `.env.example` per EmailJS e il testo sul form nell'informativa
+   privacy (`Privacy.jsx`), che va riletta perché non parli più di dati inviati dal form.
 7. Footer e `BackToTop` invariati.
 
 ## Movimento
@@ -108,11 +113,9 @@ leggera già prevista dal DS (12–18px). Niente altro.
 - Nome e posizione dei nuovi componenti (es. `ProjectIndex`, `StatusRow`).
 - Come mostrare `answerFirst` (riga sotto il nome o paragrafo nell'hero).
 
-## Domande aperte (per Simone)
+## Decisioni di Simone (2026-12-09)
 
-1. **Form contatti**: visto che non cerchi lavoro, lo teniamo o lasciamo solo email, LinkedIn e CV?
-2. **FAQ**: oggi servono soprattutto ai motori di ricerca e alle AI. Le togliamo dalla pagina e le
-   lasciamo solo nei dati strutturati, oppure restano visibili in fondo?
-3. **Frase sotto il nome**: "Tecnico IT di giorno, sviluppatore web per scelta" va bene, o preferisci
-   la frase attuale ("Sono un tecnico IT e sviluppatore web a Lissone…")?
-4. **Nastro delle skill**: lo togliamo come proposto, o lo teniamo come striscia sotto la riga di stato?
+1. Form contatti: tolto.
+2. FAQ: solo nei dati nascosti (JSON-LD, `index.md`, `llms.txt`).
+3. Frase sotto il nome: quella attuale, `answerFirst`.
+4. Nastro delle tecnologie: resta.
