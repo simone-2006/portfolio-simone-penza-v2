@@ -39,6 +39,22 @@ check("no-overflow", async ({ open }) => {
     }
 });
 
+
+check("no-form", async ({ open }) => {
+    const page = await open("/");
+    const n = await page.$$eval("#contacts form, #contacts input, #contacts textarea", (els) => els.length);
+    assert(n === 0, `${n} elementi di form in #contacts`);
+    assert(await page.$('#contacts a[href^="mailto:"]'), "manca il link email");
+    assert(await page.$('#contacts a[href$=".pdf"]'), "manca il link al CV");
+});
+
+check("privacy-no-form", async ({ open }) => {
+    const page = await open("/#privacy");
+    const text = await page.$eval("#privacy", (el) => el.innerText);
+    assert(!/EmailJS/i.test(text), "l'informativa cita ancora EmailJS");
+    assert(!/Form contatti/i.test(text), "l'informativa cita ancora il form contatti");
+});
+
 // ---------------------------------------------------------------- runner
 
 async function waitForServer() {

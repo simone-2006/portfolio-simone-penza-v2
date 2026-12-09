@@ -67,4 +67,4 @@ Ho sede a Lissone (Brianza) e attualmente lavoro presso Infopad S.r.l. a Milano.
 Sviluppo web, database SQL, assistenza tecnica hardware/software, Microsoft 365, WordPress, reti e infrastruttura IT.
 
 **Come contattarmi?**
-Via email (simone.penza06@gmail.com), telefono (+39 370 136 4070), LinkedIn o il form sul sito.
+Via email (simone.penza06@gmail.com), telefono (+39 370 136 4070), LinkedIn o GitHub.

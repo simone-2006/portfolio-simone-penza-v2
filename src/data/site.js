@@ -55,7 +55,7 @@ export const faqs = [
     {
         question: "Come contattarmi?",
         answer:
-            "Via email a simone.penza06@gmail.com, telefono +39 370 136 4070, LinkedIn, GitHub o dal form nella sezione Contatti del sito.",
+            "Via email a simone.penza06@gmail.com, telefono +39 370 136 4070, LinkedIn o GitHub: trovi tutto nella sezione Contatti del sito.",
     },
 ];
 
