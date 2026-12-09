@@ -1,0 +1,114 @@
+// Controlli Playwright per il portfolio.
+// Richiede Playwright installato (non è tra le dipendenze del progetto).
+// Uso: npm run build && node scripts/smoke.mjs [nome-controllo ...]
+// Avvia da sé `vite preview` sulla porta 4317 e lo chiude alla fine.
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+    ({ chromium } = require("playwright"));
+} catch {
+    ({ chromium } = await import("playwright"));
+}
+
+const PORT = 4317;
+const BASE = `http://localhost:${PORT}`;
+const checks = [];
+const check = (name, fn) => checks.push({ name, fn });
+const assert = (cond, msg) => {
+    if (!cond) throw new Error(msg);
+};
+
+// ---------------------------------------------------------------- controlli
+
+check("loads", async ({ open }) => {
+    const page = await open("/");
+    assert(page.errors.length === 0, `errori in console: ${page.errors.join(" | ")}`);
+    assert(await page.$("#about"), "#about mancante");
+});
+
+check("no-overflow", async ({ open }) => {
+    for (const width of [360, 768, 1280]) {
+        for (const theme of ["light", "dark"]) {
+            const page = await open("/", { width, theme });
+            const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+            assert(sw <= iw, `scroll orizzontale a ${width}px (${theme}): ${sw} > ${iw}`);
+        }
+    }
+});
+
+// ---------------------------------------------------------------- runner
+
+async function waitForServer() {
+    for (let i = 0; i < 100; i++) {
+        try {
+            const res = await fetch(BASE);
+            if (res.ok) return;
+        } catch {
+            // non ancora pronto
+        }
+        await new Promise((r) => setTimeout(r, 150));
+    }
+    throw new Error("vite preview non risponde");
+}
+
+const wanted = process.argv.slice(2);
+const selected = wanted.length ? checks.filter((c) => wanted.includes(c.name)) : checks;
+const unknown = wanted.filter((n) => !checks.some((c) => c.name === n));
+if (unknown.length) {
+    console.error(`controlli sconosciuti: ${unknown.join(", ")}`);
+    process.exit(2);
+}
+
+const server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], {
+    stdio: "ignore",
+    detached: true,
+});
+let failed = 0;
+const browser = await chromium.launch();
+try {
+    await waitForServer();
+    for (const { name, fn } of selected) {
+        const pages = [];
+        const open = async (path = "/", { width = 1280, theme = "light", reducedMotion = "no-preference" } = {}) => {
+            const page = await browser.newPage({
+                viewport: { width, height: 900 },
+                colorScheme: theme,
+                reducedMotion,
+            });
+            page.errors = [];
+            page.on("pageerror", (e) => page.errors.push(e.message));
+            page.on("console", (m) => {
+                // i 404 sono controllati sotto, con l'URL
+                if (m.type() === "error" && !m.text().startsWith("Failed to load resource")) page.errors.push(m.text());
+            });
+            page.on("response", (r) => {
+                // gli script di Vercel Analytics esistono solo in produzione
+                if (r.status() >= 400 && !r.url().includes("/_vercel/")) page.errors.push(`${r.status()} ${r.url()}`);
+            });
+            await page.goto(BASE + path);
+            await page.waitForLoadState("networkidle");
+            pages.push(page);
+            return page;
+        };
+        try {
+            await fn({ open, assert });
+            console.log(`ok    ${name}`);
+        } catch (e) {
+            failed++;
+            console.log(`FAIL  ${name}: ${e.message}`);
+        } finally {
+            await Promise.all(pages.map((p) => p.close()));
+        }
+    }
+} finally {
+    await browser.close();
+    try {
+        process.kill(-server.pid);
+    } catch {
+        // già chiuso
+    }
+}
+process.exit(failed ? 1 : 0);
