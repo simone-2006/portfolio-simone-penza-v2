@@ -190,16 +190,6 @@
     font-size: clamp(2.75rem, 11vw, 6rem);
     line-height: 1.08;
   }
-
-  .boot-caret {
-    animation: boot-caret 1s steps(1) infinite;
-  }
-}
-
-@keyframes boot-caret {
-  50% {
-    opacity: 0;
-  }
 }
 
 @keyframes marquee {
@@ -220,8 +210,7 @@
   }
 
   @layer components {
-    .animate-marquee,
-    .boot-caret {
+    .animate-marquee {
       animation: none;
     }
   }
