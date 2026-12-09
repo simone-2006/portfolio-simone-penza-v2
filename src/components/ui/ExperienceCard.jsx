@@ -25,8 +25,8 @@ export default function ExperienceCard({
                 <div aria-hidden="true" className="w-px grow bg-linear-to-b from-accent-secondary to-border-color" />
             </div>
 
-            <div className="flex min-w-0 flex-col gap-5 border-l border-accent-secondary/40 py-1 pl-4 sm:border-l-0 sm:gap-6 sm:px-5 sm:py-7">
-                <div className="space-y-2">
+            <div className="flex min-w-0 flex-1 flex-col gap-5 border-l border-accent-secondary/40 py-1 pl-4 sm:border-l-0 sm:gap-6 sm:px-5 sm:py-7 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start lg:gap-12">
+                <div className="min-w-0 space-y-2">
                     {kind ? (
                         <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
                             {kind}
@@ -38,12 +38,15 @@ export default function ExperienceCard({
                     {place ? (
                         <p className="text-sm leading-relaxed text-text-secondary">{place}</p>
                     ) : null}
+                    {stack ? (
+                        <p className="pt-2 text-xs leading-relaxed break-words text-muted">{stack}</p>
+                    ) : null}
                 </div>
 
                 {sections.length > 0 ? (
-                    <div className="flex flex-col gap-5">
+                    <div className="flex min-w-0 flex-col gap-5">
                         {sections.map((section) => (
-                            <div key={section.title} className="space-y-2">
+                            <div key={section.title} data-exp-section className="space-y-2">
                                 <p className="text-xs font-semibold tracking-wide text-text-secondary">
                                     {section.title}
                                 </p>
@@ -52,11 +55,7 @@ export default function ExperienceCard({
                         ))}
                     </div>
                 ) : description ? (
-                    <p className="text-sm leading-relaxed break-words text-muted">{description}</p>
-                ) : null}
-
-                {stack ? (
-                    <p className="pt-1 text-xs leading-relaxed break-words text-muted">{stack}</p>
+                    <p data-exp-section className="text-sm leading-relaxed break-words text-muted">{description}</p>
                 ) : null}
             </div>
         </div>

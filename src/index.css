@@ -186,17 +186,24 @@
     }
   }
 
-  .display-name {
-    font-size: clamp(2.75rem, 11vw, 6rem);
-    line-height: 1.08;
+  .hero-name {
+    font-size: clamp(3rem, 12.5vw, 9.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
   }
 
-  .boot-caret {
-    animation: boot-caret 1s steps(1) infinite;
+  .hero-caret {
+    display: inline-block;
+    width: 0.07em;
+    height: 0.78em;
+    margin-left: 0.06em;
+    border-radius: 2px;
+    background: var(--color-accent);
+    animation: hero-caret 1.1s steps(1) infinite;
   }
 }
 
-@keyframes boot-caret {
+@keyframes hero-caret {
   50% {
     opacity: 0;
   }
@@ -220,8 +227,7 @@
   }
 
   @layer components {
-    .animate-marquee,
-    .boot-caret {
+    .hero-caret {
       animation: none;
     }
   }

@@ -6,9 +6,7 @@ import AboutMe from "./components/layout/AboutMe";
 import Skills from "./components/layout/Skills";
 import Experience from "./components/layout/Experience";
 import Contatti from "./components/layout/Contatti";
-import Faq from "./components/layout/Faq";
 import Footer from "./components/layout/Footer";
-import BootScreen from "./components/layout/BootScreen";
 import Privacy from "./components/layout/Privacy";
 import Accessibilita from "./components/layout/Accessibilita";
 import BackToTop from "./components/ui/BackToTop";
@@ -22,23 +20,14 @@ function currentLegalHash() {
 }
 
 export default function App() {
-  const [booting, setBooting] = useState(() => !currentLegalHash());
   const [legalPage, setLegalPage] = useState(currentLegalHash);
   const mainRef = useRef(null);
-
-  const dismissBoot = useCallback(() => {
-    setBooting(false);
-    requestAnimationFrame(() => {
-      mainRef.current?.focus({ preventScroll: true });
-    });
-  }, []);
 
   useEffect(() => {
     const syncLegal = () => {
       const page = currentLegalHash();
       setLegalPage(page);
       if (page) {
-        setBooting(false);
         window.scrollTo({ top: 0, behavior: "auto" });
         requestAnimationFrame(() => {
           document.getElementById(page)?.focus({ preventScroll: true });
@@ -71,7 +60,6 @@ export default function App() {
       history.pushState(null, "", `#${page}`);
     }
     setLegalPage(page);
-    setBooting(false);
     window.scrollTo({ top: 0, behavior: "auto" });
     requestAnimationFrame(() => {
       document.getElementById(page)?.focus({ preventScroll: true });
@@ -98,7 +86,7 @@ export default function App() {
       >
         Vai al contenuto
       </a>
-      <div className="min-w-0 overflow-x-clip bg-primary" inert={booting || undefined}>
+      <div className="min-w-0 overflow-x-clip bg-primary">
         <Navbar
           hideSections={showLegal}
           onHome={closeLegal}
@@ -112,7 +100,6 @@ export default function App() {
             <AboutMe />
             <Skills />
             <Experience />
-            <Faq />
             <Contatti />
           </main>
         )}
@@ -121,7 +108,6 @@ export default function App() {
           onAccessibilityClick={() => openLegal("accessibilita")}
         />
       </div>
-      {booting ? <BootScreen onDone={dismissBoot} /> : null}
       {!showLegal ? <BackToTop /> : null}
       <Analytics />
       <SpeedInsights />

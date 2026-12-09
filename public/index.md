@@ -2,7 +2,7 @@
 
 **Risposta breve:** Sono un tecnico IT e sviluppatore web con sede a Lissone (Monza e Brianza, Italia). Mi occupo di applicazioni web, database SQL, supporto informatico (hardware, software, postazioni) e infrastruttura IT per aziende in Brianza e provincia di Monza.
 
-Ultimo aggiornamento: 2026-11-18
+Ultimo aggiornamento: 2026-12-09
 
 ## Cosa faccio
 
@@ -67,4 +67,4 @@ Ho sede a Lissone (Brianza) e attualmente lavoro presso Infopad S.r.l. a Milano.
 Sviluppo web, database SQL, assistenza tecnica hardware/software, Microsoft 365, WordPress, reti e infrastruttura IT.
 
 **Come contattarmi?**
-Via email (simone.penza06@gmail.com), telefono (+39 370 136 4070), LinkedIn o il form sul sito.
+Via email (simone.penza06@gmail.com), telefono (+39 370 136 4070), LinkedIn o GitHub.

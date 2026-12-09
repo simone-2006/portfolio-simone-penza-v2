@@ -3,8 +3,6 @@ import { useContext } from "react";
 import { Download, Phone, Mail, MapPin } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
-import ContactForm from "../ui/ContactForm";
-
 const viewportOnce = { once: true, amount: 0.25 };
 
 const listVariants = {
@@ -69,16 +67,14 @@ export default function Contatti() {
                     viewport={viewportOnce}
                     transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
                 >
-                    <p className="text-xs font-semibold uppercase tracking-wide text-muted">Scrivimi</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-muted">Recapiti</p>
                     <h3 className="mt-3 mb-6 font-serif text-3xl font-semibold leading-tight text-text sm:mt-4 sm:mb-8 sm:text-5xl">
-                        Un messaggio
+                        Dove trovarmi
                     </h3>
-
-                    <ContactForm />
 
                     {contact && (
                         <motion.div
-                            className="mt-10 rounded-md bg-highlight px-5 py-6 text-text-secondary"
+                            className="rounded-md bg-highlight px-5 py-6 text-text-secondary"
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={viewportOnce}

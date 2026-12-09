@@ -1,0 +1,319 @@
+// Controlli Playwright per il portfolio.
+// Richiede Playwright installato (non è tra le dipendenze del progetto).
+// Uso: npm run build && node scripts/smoke.mjs [nome-controllo ...]
+// Avvia da sé `vite preview` sulla porta 4317 e lo chiude alla fine.
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+    ({ chromium } = require("playwright"));
+} catch {
+    ({ chromium } = await import("playwright"));
+}
+
+const PORT = 4317;
+const BASE = `http://localhost:${PORT}`;
+const checks = [];
+const check = (name, fn) => checks.push({ name, fn });
+const assert = (cond, msg) => {
+    if (!cond) throw new Error(msg);
+};
+
+// ---------------------------------------------------------------- controlli
+
+check("loads", async ({ open }) => {
+    const page = await open("/");
+    assert(page.errors.length === 0, `errori in console: ${page.errors.join(" | ")}`);
+    assert(await page.$("#about"), "#about mancante");
+});
+
+check("no-overflow", async ({ open }) => {
+    for (const width of [360, 768, 1280]) {
+        for (const theme of ["light", "dark"]) {
+            const page = await open("/", { width, theme });
+            const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+            assert(sw <= iw, `scroll orizzontale a ${width}px (${theme}): ${sw} > ${iw}`);
+        }
+    }
+});
+
+
+check("no-form", async ({ open }) => {
+    const page = await open("/");
+    const n = await page.$$eval("#contacts form, #contacts input, #contacts textarea", (els) => els.length);
+    assert(n === 0, `${n} elementi di form in #contacts`);
+    assert(await page.$('#contacts a[href^="mailto:"]'), "manca il link email");
+    assert(await page.$('#contacts a[href$=".pdf"]'), "manca il link al CV");
+});
+
+check("privacy-no-form", async ({ open }) => {
+    const page = await open("/#privacy");
+    const text = await page.$eval("#privacy", (el) => el.innerText);
+    assert(!/EmailJS/i.test(text), "l'informativa cita ancora EmailJS");
+    assert(!/Form contatti/i.test(text), "l'informativa cita ancora il form contatti");
+});
+
+
+check("nav", async ({ open }) => {
+    const page = await open("/");
+    const labels = await page.$$eval(
+        'nav[aria-label="Navigazione principale"] a[href^="#"]:not([href="#about"][aria-label])',
+        (els) => els.map((a) => a.textContent.trim()).filter(Boolean),
+    );
+    const want = ["Chi sono", "Progetti", "Percorso", "Contatti"];
+    assert(JSON.stringify(labels) === JSON.stringify(want), `voci navbar: ${JSON.stringify(labels)}`);
+    assert(!(await page.$("#faq")), "#faq esiste ancora");
+    const faqCount = await page.$$eval('script[type="application/ld+json"]', (els) => {
+        for (const el of els) {
+            const data = JSON.parse(el.textContent);
+            const nodes = data["@graph"] ?? [data];
+            const faq = nodes.find((n) => n["@type"] === "FAQPage");
+            if (faq) return faq.mainEntity.length;
+        }
+        return 0;
+    });
+    assert(faqCount === 4, `FAQPage con ${faqCount} domande`);
+});
+
+check("old-hashes", async ({ open }) => {
+    for (const hash of ["#faq", "#skills"]) {
+        const page = await open("/" + hash);
+        assert(page.errors.length === 0, `${hash}: ${page.errors.join(" | ")}`);
+        assert(await page.$("#about"), `${hash}: #about mancante`);
+    }
+});
+
+
+check("hero", async ({ open }) => {
+    const page = await open("/");
+    const h = await page.$eval("#about-heading", (el) => {
+        const cs = getComputedStyle(el);
+        const caret = el.querySelector("span.hero-caret");
+        return {
+            text: el.innerText.replace(/\s+/g, " ").trim(),
+            height: el.getBoundingClientRect().height,
+            fontSize: parseFloat(cs.fontSize),
+            caretHidden: caret?.getAttribute("aria-hidden"),
+            next: el.parentElement.querySelector("p")?.textContent ?? "",
+        };
+    });
+    assert(h.text === "Simone Penza", `h1: "${h.text}"`);
+    assert(h.caretHidden === "true", "cursore mancante o non aria-hidden");
+    assert(h.fontSize >= 120, `font-size h1 ${h.fontSize}px`);
+    assert(h.height < 1.4 * h.fontSize, `h1 su più righe (${h.height}px)`);
+    const intro = await page.$eval("#about", (el) => el.innerText);
+    assert(intro.includes("Sono un tecnico IT e sviluppatore web a Lissone (MB)"), "frase answerFirst mancante");
+    const cells = await page.$$eval("[data-status-row] > div", (els) =>
+        els.map((d) => [d.querySelector("dt")?.textContent.trim(), d.querySelector("dd")?.textContent.trim()]),
+    );
+    const labels = cells.map((c) => c[0]);
+    assert(JSON.stringify(labels) === JSON.stringify(["Lavoro a", "Sto costruendo", "Progetti pubblici", "Trovami su"]), `etichette: ${JSON.stringify(labels)}`);
+    assert(cells[2][1] === "11 su GitHub", `terza cella: ${cells[2][1]}`);
+});
+
+check("hero-wrap", async ({ open }) => {
+    const page = await open("/", { width: 360 });
+    const [sw, cw] = await page.$eval("#about-heading", (el) => [el.scrollWidth, el.clientWidth]);
+    assert(sw <= cw, `h1 esce dal box a 360px: ${sw} > ${cw}`);
+});
+
+check("caret-reduced", async ({ open }) => {
+    const page = await open("/", { reducedMotion: "reduce" });
+    const anim = await page.$eval(".hero-caret", (el) => getComputedStyle(el).animationName);
+    assert(anim === "none", `animazione cursore: ${anim}`);
+});
+
+
+check("marquee", async ({ open }) => {
+    const page = await open("/");
+    const info = await page.evaluate(() => {
+        const m = document.querySelector("#skills [data-skill-marquee]");
+        const h = document.getElementById("skills-heading");
+        if (!m || !h) return null;
+        return {
+            before: Boolean(m.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING),
+            text: m.textContent,
+        };
+    });
+    assert(info, "nastro o titolo progetti mancante");
+    assert(info.before, "il nastro non viene prima del titolo dei progetti");
+    assert(info.text.includes("React") && info.text.includes("SQL Server"), "tecnologie mancanti nel nastro");
+    const reduced = await open("/", { reducedMotion: "reduce" });
+    const anim = await reduced.$eval("[data-skill-marquee] .animate-marquee", (el) => getComputedStyle(el).animationName);
+    assert(anim === "none", `animazione nastro: ${anim}`);
+});
+
+
+const previewTitle = (page) =>
+    page.$eval("aside[data-project-preview] [data-preview-title]", (el) => el.textContent.trim());
+
+check("index-rows", async ({ open }) => {
+    const page = await open("/");
+    const rows = await page.$$eval("#skills li[data-project]", (els) =>
+        els.map((li) => ({
+            n: li.querySelector("[data-n]")?.textContent.trim(),
+            name: li.querySelector("[data-name]")?.textContent.trim(),
+            blurb: li.querySelector("[data-blurb]")?.textContent.trim(),
+            status: li.querySelector("[data-status]")?.textContent.trim(),
+        })),
+    );
+    assert(rows.length === 11, `${rows.length} righe`);
+    rows.forEach((r, i) => {
+        assert(r.n === String(i + 1).padStart(2, "0"), `riga ${i}: numero ${r.n}`);
+        assert(r.name && r.blurb && r.status, `riga ${i} incompleta: ${JSON.stringify(r)}`);
+    });
+});
+
+check("index-desktop", async ({ open }) => {
+    const page = await open("/");
+    assert(!(await page.$('[aria-roledescription="carousel"]')), "il carosello esiste ancora");
+    await page.hover('#skills li[data-project="flowmoney"] button');
+    assert((await previewTitle(page)) === "Flowmoney", `anteprima: ${await previewTitle(page)}`);
+    const alt = await page.$eval("aside[data-project-preview] img", (el) => el.alt);
+    assert(alt === "Anteprima del progetto Flowmoney", `alt: ${alt}`);
+});
+
+check("index-keyboard", async ({ open }) => {
+    const page = await open("/");
+    await page.focus('#skills li[data-project="react-task"] button');
+    for (let i = 0; i < 20; i++) {
+        const id = await page.evaluate(() => document.activeElement.closest("li[data-project]")?.dataset.project);
+        if (id === "nms26") break;
+        await page.keyboard.press("Tab");
+    }
+    const focused = await page.evaluate(() => ({
+        id: document.activeElement.closest("li[data-project]")?.dataset.project,
+        outline: getComputedStyle(document.activeElement).outlineStyle,
+    }));
+    assert(focused.id === "nms26", `focus su ${focused.id}`);
+    assert(focused.outline !== "none", "focus non visibile");
+    assert((await previewTitle(page)) === "NMS26", `anteprima: ${await previewTitle(page)}`);
+});
+
+check("index-mobile", async ({ open }) => {
+    const page = await open("/", { width: 375 });
+    const asideVisible = await page.$eval("aside[data-project-preview]", (el) => el.offsetParent !== null).catch(() => false);
+    assert(!asideVisible, "pannello laterale visibile su mobile");
+    const btn = (id) => `#skills li[data-project="${id}"] button`;
+    await page.click(btn("dropeasy"));
+    assert((await page.getAttribute(btn("dropeasy"), "aria-expanded")) === "true", "dropeasy non espansa");
+    const link = await page.$eval('#skills li[data-project="dropeasy"] a', (a) => [a.textContent.trim(), a.href]);
+    assert(link[0].startsWith("Apri su GitHub") && link[1] === "https://github.com/simone-2006/dropeasy", `link: ${link}`);
+    await page.click(btn("react-task"));
+    assert((await page.getAttribute(btn("dropeasy"), "aria-expanded")) === "false", "dropeasy resta espansa");
+});
+
+check("preview-fallback", async ({ open }) => {
+    const page = await open("/");
+    await page.hover('#skills li[data-project="ollama-chatbot"] button');
+    const info = await page.$eval("aside[data-project-preview]", (el) => ({
+        img: Boolean(el.querySelector("img")),
+        family: getComputedStyle(el.querySelector("[data-fallback-name]") ?? el).fontFamily,
+    }));
+    assert(!info.img, "c'è un'immagine per un progetto senza screenshot");
+    assert(info.family.includes("Playfair"), `font del nome: ${info.family}`);
+});
+
+check("index-dark-contrast", async ({ open }) => {
+    const page = await open("/", { theme: "dark" });
+    await page.hover('#skills li[data-project="flowmoney"] button');
+    const colors = await page.$eval('#skills li[data-project="flowmoney"] button', (b) =>
+        [...b.querySelectorAll("*")].map((el) => getComputedStyle(el).color),
+    );
+    assert(!colors.includes("rgb(196, 165, 116)"), "testo in accent-secondary sulla riga attiva");
+});
+
+check("experience-cols", async ({ open, assert }) => {
+    const layout = async (width) => {
+        const page = await open("/", { width });
+        const heading = (await page.locator("#experience-heading").textContent()).trim();
+        assert(heading === "Percorso", `titolo sezione "${heading}"`);
+        const card = page.locator("#experience h3").first();
+        await card.scrollIntoViewIfNeeded();
+        const title = await card.boundingBox();
+        const section = await page.locator("#experience [data-exp-section]").first().boundingBox();
+        assert(title && section, "titolo o sottosezione mancanti");
+        return { title, section };
+    };
+    const wide = await layout(1280);
+    assert(wide.section.x > wide.title.x + wide.title.width, "a 1280px le sottosezioni non sono a destra del titolo");
+    const narrow = await layout(375);
+    assert(narrow.section.y > narrow.title.y + narrow.title.height, "a 375px le sottosezioni non stanno sotto il titolo");
+});
+
+// ---------------------------------------------------------------- runner
+
+async function waitForServer() {
+    for (let i = 0; i < 100; i++) {
+        try {
+            const res = await fetch(BASE);
+            if (res.ok) return;
+        } catch {
+            // non ancora pronto
+        }
+        await new Promise((r) => setTimeout(r, 150));
+    }
+    throw new Error("vite preview non risponde");
+}
+
+const wanted = process.argv.slice(2);
+const selected = wanted.length ? checks.filter((c) => wanted.includes(c.name)) : checks;
+const unknown = wanted.filter((n) => !checks.some((c) => c.name === n));
+if (unknown.length) {
+    console.error(`controlli sconosciuti: ${unknown.join(", ")}`);
+    process.exit(2);
+}
+
+const server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], {
+    stdio: "ignore",
+    detached: true,
+});
+let failed = 0;
+const browser = await chromium.launch();
+try {
+    await waitForServer();
+    for (const { name, fn } of selected) {
+        const pages = [];
+        const open = async (path = "/", { width = 1280, theme = "light", reducedMotion = "no-preference" } = {}) => {
+            const page = await browser.newPage({
+                viewport: { width, height: 900 },
+                colorScheme: theme,
+                reducedMotion,
+            });
+            page.setDefaultTimeout(3000);
+            page.errors = [];
+            page.on("pageerror", (e) => page.errors.push(e.message));
+            page.on("console", (m) => {
+                // i 404 sono controllati sotto, con l'URL
+                if (m.type() === "error" && !m.text().startsWith("Failed to load resource")) page.errors.push(m.text());
+            });
+            page.on("response", (r) => {
+                // gli script di Vercel Analytics esistono solo in produzione
+                if (r.status() >= 400 && !r.url().includes("/_vercel/")) page.errors.push(`${r.status()} ${r.url()}`);
+            });
+            await page.goto(BASE + path);
+            await page.waitForLoadState("networkidle");
+            pages.push(page);
+            return page;
+        };
+        try {
+            await fn({ open, assert });
+            console.log(`ok    ${name}`);
+        } catch (e) {
+            failed++;
+            console.log(`FAIL  ${name}: ${e.message}`);
+        } finally {
+            await Promise.all(pages.map((p) => p.close()));
+        }
+    }
+} finally {
+    await browser.close();
+    try {
+        process.kill(-server.pid);
+    } catch {
+        // già chiuso
+    }
+}
+process.exit(failed ? 1 : 0);

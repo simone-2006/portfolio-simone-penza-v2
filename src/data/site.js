@@ -17,10 +17,9 @@ export const siteMeta = {
 
 export const pages = [
     { id: "about", title: "Chi sono" },
-    { id: "skills", title: "Skills e progetti" },
-    { id: "experience", title: "Esperienza" },
-    { id: "faq", title: "FAQ" },
-    { id: "contacts", title: "Contatti & CV" },
+    { id: "skills", title: "Progetti" },
+    { id: "experience", title: "Percorso" },
+    { id: "contacts", title: "Contatti" },
 ];
 
 export const profile = {
@@ -33,31 +32,14 @@ export const profile = {
         "Sono un tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di applicazioni web, database SQL, supporto informatico e infrastruttura IT per aziende in Brianza e Monza.",
     bio: "Lavoro su applicazioni web e CRM interni, database SQL, postazioni di lavoro, Microsoft 365, reti e manutenzione infrastruttura. Ho sede a Lissone; esperienza recente a Milano, Desio e Brugherio.",
     languages: ["Italiano", "Inglese"],
-    updatedAt: "2026-11-18",
+    updatedAt: "2026-12-09",
 };
 
-export const faqs = [
-    {
-        question: "Chi sono?",
-        answer:
-            "Sono un tecnico IT e sviluppatore web con sede a Lissone (Monza e Brianza). Sviluppo applicazioni web, gestisco database SQL e offro supporto informatico e infrastruttura IT alle aziende.",
-    },
-    {
-        question: "Dove lavoro?",
-        answer:
-            "Ho sede a Lissone (MB) e attualmente lavoro come tecnico informatico e siti web presso Infopad S.r.l. a Milano. Opero in Brianza, Monza e nell’area milanese.",
-    },
-    {
-        question: "Quali servizi IT e web offro?",
-        answer:
-            "Sviluppo e mantengo applicazioni web e CRM, progetto database SQL, offro assistenza hardware e software, Microsoft 365, WordPress, reti, VPN e infrastruttura IT.",
-    },
-    {
-        question: "Come contattarmi?",
-        answer:
-            "Via email a simone.penza06@gmail.com, telefono +39 370 136 4070, LinkedIn, GitHub o dal form nella sezione Contatti del sito.",
-    },
-];
+/** Cosa sto facendo adesso: riga di stato sotto il nome. */
+export const now = {
+    workplace: "Infopad, Milano",
+    building: { title: "Nexo ERP", url: "https://github.com/simone-2006/Nexo-ERP" },
+};
 
 export const experiences = [
     {
@@ -161,6 +143,7 @@ export const projects = [
         title: "Questo sito",
         blurb: "Il mio portfolio: quello che stai guardando. React, Vite e Tailwind.",
         status: "Online",
+        stack: "React · Vite · Tailwind CSS",
         github: "https://github.com/simone-2006/portfolio-simone-penza-v2",
         image: "portfolio_anteprima.png",
     },
@@ -170,6 +153,7 @@ export const projects = [
         title: "React task",
         blurb: "Organizzo le attività in tre colonne: Todo, Doing, Done.",
         status: "Online",
+        stack: "React · Vite",
         github: "https://github.com/simone-2006/react-task",
         image: "react_task_anteprima.png",
     },
@@ -179,6 +163,7 @@ export const projects = [
         title: "Flowmoney",
         blurb: "Tengo traccia delle uscite. Demo solo frontend. Progetto reale: Database supabase.",
         status: "Demo",
+        stack: "React · Supabase",
         github: "https://github.com/simone-2006/flowmoney-demo/tree/main",
         image: "flowmoney_anteprima.png",
     },
@@ -188,6 +173,7 @@ export const projects = [
         title: "Dashboard auto",
         blurb: "Gestisco scadenze e parco macchine aziendale su database SQL con Docker.",
         status: "Demo",
+        stack: "SQL · Docker",
         github: "https://github.com/simone-2006/demo-dashboard-auto",
         image: "demo_dashboard_auto_anteprima.png",
     },
@@ -197,6 +183,7 @@ export const projects = [
         title: "Dropeasy",
         blurb: "Passo file dal telefono al PC. React, Vite e Python.",
         status: "Online",
+        stack: "React · Vite · Python",
         github: "https://github.com/simone-2006/dropeasy",
     },
     {
@@ -205,6 +192,7 @@ export const projects = [
         title: "NMS26",
         blurb: "Monitoro la LAN: dispositivi, ping, latenza e storico up/down.",
         status: "Locale",
+        stack: "Rete · Monitoraggio",
         github: "https://github.com/simone-2006/NMS26",
         image: "NMS26_anteprima.png",
     },
@@ -214,6 +202,7 @@ export const projects = [
         title: "Ollama chatbot",
         blurb: "Chatto con un modello Ollama in locale. React e Vite.",
         status: "Locale",
+        stack: "React · Vite · Ollama",
         github: "https://github.com/simone-2006/ollama-chatbot",
     },
     {
@@ -222,6 +211,7 @@ export const projects = [
         title: "Contacts Simone",
         blurb: "Ho creato una pagina contatti collegata a un QR code, da aprire al volo.",
         status: "Online",
+        stack: "HTML · CSS · QR code",
         github: "https://github.com/simone-2006/contacts-simone",
     },
     {
@@ -230,6 +220,7 @@ export const projects = [
         title: "Ticketing Easy",
         blurb: "Trasformo le email in ticket di help desk. React, TypeScript ed Express.",
         status: "Demo",
+        stack: "React · TypeScript · Express",
         github: "https://github.com/simone-2006/ticketing-easy",
     },
     {
@@ -238,6 +229,7 @@ export const projects = [
         title: "Nexo ERP",
         blurb: "Sto costruendo una piattaforma operativa: CRM, ordini, magazzino e acquisti. Next.js e PostgreSQL.",
         status: "In sviluppo",
+        stack: "Next.js · PostgreSQL",
         github: "https://github.com/simone-2006/Nexo-ERP",
     },
     {
@@ -246,6 +238,7 @@ export const projects = [
         title: "Family Plan",
         blurb: "Ho realizzato un planner di famiglia: calendario, attività e liste condivise. PWA senza account.",
         status: "Demo",
+        stack: "PWA",
         github: "https://github.com/simone-2006/family-plan",
     },
 ];

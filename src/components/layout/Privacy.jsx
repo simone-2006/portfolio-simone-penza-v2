@@ -34,14 +34,10 @@ const sections = [
             <>
                 <p>Questo sito tratta dati in due contesti:</p>
                 <p>
-                    <strong>Form contatti.</strong> Se invii un messaggio, vengono raccolti:
+                    <strong>Contatti diretti.</strong> Il sito non ha moduli di contatto. Se mi scrivi
+                    all’indirizzo email o mi chiami al numero indicati, tratto i dati che mi invii tu
+                    (ad esempio nome, indirizzo email o numero di telefono e contenuto del messaggio).
                 </p>
-                <ul className="list-disc space-y-1 pl-5">
-                    <li>nome</li>
-                    <li>indirizzo email</li>
-                    <li>azienda (opzionale)</li>
-                    <li>contenuto del messaggio</li>
-                </ul>
                 <p>
                     <strong>Statistiche di navigazione.</strong> È attivo{" "}
                     <a
@@ -66,7 +62,7 @@ const sections = [
         body: (
             <>
                 <p>
-                    I dati del form sono trattati esclusivamente per rispondere alla tua richiesta
+                    I dati che mi invii via email o telefono sono trattati esclusivamente per rispondere alla tua richiesta
                     (art. 6.1.b GDPR — esecuzione di misure precontrattuali su richiesta dell’interessato)
                     e, se necessario, per legittimo interesse a gestire la comunicazione professionale
                     (art. 6.1.f GDPR).
@@ -110,19 +106,6 @@ const sections = [
         body: (
             <>
                 <p>
-                    L’invio del form contatti avviene tramite{" "}
-                    <a
-                        href="https://www.emailjs.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline underline-offset-2 hover:text-text"
-                    >
-                        EmailJS
-                    </a>
-                    , che agisce come responsabile del trattamento tecnico per la consegna del messaggio
-                    all’indirizzo email del titolare. I dati trasmessi sono quelli che inserisci nel form.
-                </p>
-                <p>
                     Il sito è ospitato su{" "}
                     <a
                         href="https://vercel.com/"
@@ -145,7 +128,7 @@ const sections = [
         body: (
             <>
                 <p>
-                    I messaggi ricevuti via form sono conservati nella casella di posta del titolare per il tempo
+                    I messaggi ricevuti via email sono conservati nella casella di posta del titolare per il tempo
                     necessario a gestire la richiesta e gli eventuali follow-up, salvo obblighi di legge diversi.
                 </p>
                 <p>
@@ -191,7 +174,7 @@ const sections = [
         body: (
             <p>
                 Questa informativa può essere aggiornata per riflettere modifiche al sito o alla normativa.
-                Ultimo aggiornamento: 17 novembre 2026. Versione pubblicata su {siteMeta.url}.
+                Ultimo aggiornamento: 9 dicembre 2026. Versione pubblicata su {siteMeta.url}.
             </p>
         ),
     },
