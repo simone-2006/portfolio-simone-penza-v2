@@ -40,7 +40,7 @@ export default function Experience() {
         >
             <motion.h2
                 id="experience-heading"
-                className="font-sans text-sm font-semibold uppercase tracking-wide text-text"
+                className="font-serif text-3xl font-semibold text-text sm:text-4xl"
                 initial={{ opacity: 0, x: -24 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -50,7 +50,7 @@ export default function Experience() {
             </motion.h2>
 
             <motion.div
-                className="mt-12 w-full min-w-0 max-w-3xl space-y-6"
+                className="mt-10 w-full min-w-0 space-y-6"
                 variants={listVariants}
                 initial="hidden"
                 whileInView="show"

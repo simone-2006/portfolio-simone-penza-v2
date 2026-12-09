@@ -225,6 +225,24 @@ check("index-dark-contrast", async ({ open }) => {
     assert(!colors.includes("rgb(196, 165, 116)"), "testo in accent-secondary sulla riga attiva");
 });
 
+check("experience-cols", async ({ open, assert }) => {
+    const layout = async (width) => {
+        const page = await open("/", { width });
+        const heading = (await page.locator("#experience-heading").textContent()).trim();
+        assert(heading === "Percorso", `titolo sezione "${heading}"`);
+        const card = page.locator("#experience h3").first();
+        await card.scrollIntoViewIfNeeded();
+        const title = await card.boundingBox();
+        const section = await page.locator("#experience [data-exp-section]").first().boundingBox();
+        assert(title && section, "titolo o sottosezione mancanti");
+        return { title, section };
+    };
+    const wide = await layout(1280);
+    assert(wide.section.x > wide.title.x + wide.title.width, "a 1280px le sottosezioni non sono a destra del titolo");
+    const narrow = await layout(375);
+    assert(narrow.section.y > narrow.title.y + narrow.title.height, "a 375px le sottosezioni non stanno sotto il titolo");
+});
+
 // ---------------------------------------------------------------- runner
 
 async function waitForServer() {
