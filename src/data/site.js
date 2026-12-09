@@ -32,7 +32,7 @@ export const profile = {
         "Sono un tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di applicazioni web, database SQL, supporto informatico e infrastruttura IT per aziende in Brianza e Monza.",
     bio: "Lavoro su applicazioni web e CRM interni, database SQL, postazioni di lavoro, Microsoft 365, reti e manutenzione infrastruttura. Ho sede a Lissone; esperienza recente a Milano, Desio e Brugherio.",
     languages: ["Italiano", "Inglese"],
-    updatedAt: "2026-11-18",
+    updatedAt: "2026-12-09",
 };
 
 /** Cosa sto facendo adesso: riga di stato sotto il nome. */
