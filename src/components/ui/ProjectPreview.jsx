@@ -24,16 +24,30 @@ export default function ProjectPreview({ project, headingLevel = "h3" }) {
             </Heading>
             <p className="mt-2 text-sm leading-relaxed text-text-secondary">{project.blurb}</p>
             <p className="mt-2 text-xs uppercase tracking-wide text-muted">{project.stack}</p>
-            <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-text underline decoration-border-color underline-offset-4 transition-colors hover:decoration-accent-secondary"
-            >
-                Apri su GitHub
-                <ArrowUpRight size={16} aria-hidden="true" />
-                <span className="sr-only"> (si apre in una nuova scheda)</span>
-            </a>
+            <div className="mt-4 flex flex-wrap gap-x-6">
+                {project.live ? (
+                    <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-text underline decoration-accent-secondary underline-offset-4 transition-colors hover:decoration-text"
+                    >
+                        Apri il sito
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                        <span className="sr-only"> (si apre in una nuova scheda)</span>
+                    </a>
+                ) : null}
+                <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-text underline decoration-border-color underline-offset-4 transition-colors hover:decoration-accent-secondary"
+                >
+                    Apri su GitHub
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                    <span className="sr-only"> (si apre in una nuova scheda)</span>
+                </a>
+            </div>
         </div>
     );
 }
