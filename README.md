@@ -17,7 +17,7 @@ Il sito parte sempre in tema chiaro; il tema scuro si attiva dal pulsante nella 
 
 Testi, progetti, esperienze e link stanno in [`src/data/site.js`](src/data/site.js). Per aggiornare il sito basta modificare quel file.
 
-SEO e privacy: meta Open Graph, JSON-LD (Person, ProfessionalService, FAQPage: le FAQ stanno solo nei dati strutturati, in `index.md` e in `llms.txt`, non nella pagina), contenuto answer-first statico in `index.html`, `robots.txt`, `sitemap.xml`, `llms.txt` e `index.md` sono in `index.html` / `public/`. I font sono self-hosted. È attivo Vercel Web Analytics (cookieless); l’informativa privacy è su `#privacy` e nel footer.
+SEO e privacy: meta Open Graph, JSON-LD (Person, FAQPage: le FAQ stanno solo nei dati strutturati, in `index.md` e in `llms.txt`, non nella pagina), contenuto answer-first statico in `index.html`, `robots.txt`, `sitemap.xml`, `llms.txt` e `index.md` sono in `index.html` / `public/`. I font sono self-hosted. È attivo Vercel Web Analytics (cookieless); l’informativa privacy è su `#privacy` e nel footer.
 
 ## Stack
 

@@ -293,6 +293,8 @@ check("photo", async ({ open, assert }) => {
         assert(box.width >= 96 && box.x >= 0 && box.x + box.width <= width, `${width}px riquadro foto ${JSON.stringify(box)}`);
         const overlap = box.x < h1.x + h1.width && box.x + box.width > h1.x && box.y < h1.y + h1.height && box.y + box.height > h1.y;
         assert(!overlap, `${width}px la foto copre il nome`);
+        const beside = box.x >= h1.x + h1.width && box.y < h1.y + h1.height && box.y + box.height > h1.y;
+        assert(beside, `${width}px la foto non è a destra del nome`);
     }
 });
 
@@ -320,6 +322,40 @@ check("default-light", async ({ open, assert }) => {
     assert(!dark, "con il sistema in tema scuro il sito parte scuro");
     await page.click('button[aria-label="Attiva tema scuro"]');
     assert(await page.evaluate(() => document.documentElement.classList.contains("dark")), "il pulsante non attiva il tema scuro");
+});
+
+check("no-services-claim", async ({ open, assert }) => {
+    // Simone lavora per un'azienda: il sito non dice che offre servizi alle aziende della zona.
+    const page = await open("/");
+    const about = await page.$eval("#about", (el) => el.innerText);
+    assert(!about.includes("supporto informatico e infrastruttura IT per aziende"), "frase sui servizi ancora nell'hero");
+    const html = await (await page.request.get(page.url())).text();
+    for (const bad of ["per aziende in Brianza", "ProfessionalService", "Opero in Brianza"]) {
+        assert(!html.includes(bad), `index.html contiene ancora "${bad}"`);
+    }
+    for (const path of ["/llms.txt", "/index.md"]) {
+        const text = await (await page.request.get(new URL(path, page.url()).href)).text();
+        assert(!/per aziende in Brianza|Opero in/.test(text), `${path} contiene ancora la frase sui servizi`);
+    }
+});
+
+check("cv-centered", async ({ open, assert }) => {
+    const page = await open("/", { width: 375 });
+    const img = page.locator('#contacts img[alt="Anteprima del mio curriculum"]');
+    await img.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1600); // fine dell'animazione d'ingresso
+    const heading = await page.locator("#contacts h3", { hasText: "Il mio CV" }).boundingBox();
+    const column = await page.locator("#contacts h3", { hasText: "Il mio CV" }).evaluate((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        return { x: r.x, width: r.width };
+    });
+    const mid = column.x + column.width / 2;
+    for (const [name, loc] of [["anteprima", img], ["pulsante", page.locator("#contacts a[download]")]]) {
+        const box = await loc.boundingBox();
+        const center = box.x + box.width / 2;
+        assert(Math.abs(center - mid) < 2, `${name} non centrato: ${center.toFixed(1)} vs ${mid.toFixed(1)}`);
+    }
+    assert(heading, "titolo CV mancante");
 });
 
 // ---------------------------------------------------------------- runner
