@@ -109,8 +109,8 @@ check("hero", async ({ open }) => {
         els.map((d) => [d.querySelector("dt")?.textContent.trim(), d.querySelector("dd")?.textContent.trim()]),
     );
     const labels = cells.map((c) => c[0]);
-    assert(JSON.stringify(labels) === JSON.stringify(["Lavoro a", "Sto costruendo", "Progetti pubblici", "Trovami su"]), `etichette: ${JSON.stringify(labels)}`);
-    assert(cells[2][1] === "11 su GitHub", `terza cella: ${cells[2][1]}`);
+    assert(JSON.stringify(labels) === JSON.stringify(["Lavoro a", "Progetti pubblici", "Trovami su"]), `etichette: ${JSON.stringify(labels)}`);
+    assert(cells[1][1] === "11 su GitHub", `seconda cella: ${cells[1][1]}`);
 });
 
 check("hero-wrap", async ({ open }) => {

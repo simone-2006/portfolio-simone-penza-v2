@@ -8,7 +8,7 @@ Repository: [simone-2006/portfolio-simone-penza-v2](https://github.com/simone-20
 
 | Sezione | Contenuto |
 | --- | --- |
-| Chi sono | Nome, presentazione e riga di stato (dove lavoro, cosa sto costruendo, progetti pubblici, profili) |
+| Chi sono | Nome, presentazione e riga di stato (dove lavoro, progetti pubblici, profili) |
 | Progetti | Striscia delle competenze e indice dei progetti con anteprima e link al codice |
 | Percorso | Lavoro e formazione, su due colonne da desktop |
 | Contatti e CV | Mail, telefono, social e curriculum in PDF (nessun form) |

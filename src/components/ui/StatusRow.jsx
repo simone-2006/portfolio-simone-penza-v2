@@ -33,12 +33,9 @@ export default function StatusRow() {
     return (
         <dl
             data-status-row
-            className="grid grid-cols-1 gap-x-6 border-t border-b border-t-text border-b-border-color min-[400px]:grid-cols-2 md:grid-cols-4 md:gap-x-0"
+            className="grid grid-cols-1 gap-x-6 border-t border-b border-t-text border-b-border-color sm:grid-cols-3 md:gap-x-0"
         >
             <Cell label="Lavoro a">{now.workplace}</Cell>
-            <Cell label="Sto costruendo">
-                <ExternalLink href={now.building.url}>{now.building.title}</ExternalLink>
-            </Cell>
             <Cell label="Progetti pubblici">{projects.length} su GitHub</Cell>
             <Cell label="Trovami su">
                 <ExternalLink href={linkedin.url}>{linkedin.label}</ExternalLink>
