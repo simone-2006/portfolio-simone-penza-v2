@@ -273,6 +273,39 @@ check("live-links", async ({ open, assert }) => {
     assert(m.some((t) => t.startsWith("Apri il sito")), `mobile: ${m}`);
 });
 
+check("photo", async ({ open, assert }) => {
+    for (const width of [1280, 1024, 375]) {
+        const page = await open("/", { width });
+        const img = page.locator("#about img[data-portrait]");
+        const info = await img.evaluate((el) => ({ alt: el.alt, natural: el.naturalWidth, complete: el.complete }));
+        assert(info.alt === "Simone Penza", `${width}px alt: ${info.alt}`);
+        assert(info.complete && info.natural > 0, `${width}px foto non caricata`);
+        const box = await img.boundingBox();
+        const h1 = await page.locator("#about-heading").boundingBox();
+        assert(box.width >= 96 && box.x >= 0 && box.x + box.width <= width, `${width}px riquadro foto ${JSON.stringify(box)}`);
+        const overlap = box.x < h1.x + h1.width && box.x + box.width > h1.x && box.y < h1.y + h1.height && box.y + box.height > h1.y;
+        assert(!overlap, `${width}px la foto copre il nome`);
+    }
+});
+
+check("photo-seo", async ({ open, assert }) => {
+    const page = await open("/");
+    const og = await page.getAttribute('meta[property="og:image"]', "content");
+    assert(og === "https://www.simonepenza.cloud/og-simone-penza.jpg", `og:image ${og}`);
+    const tw = await page.getAttribute('meta[name="twitter:image"]', "content");
+    assert(tw === og, `twitter:image ${tw}`);
+    const graph = JSON.parse(await page.$eval('script[type="application/ld+json"]', (el) => el.textContent))["@graph"];
+    const person = graph.find((n) => n["@type"] === "Person");
+    const photo = graph.find((n) => n["@id"] === person.image?.["@id"]);
+    assert(photo?.contentUrl === "https://www.simonepenza.cloud/simone-penza.jpg", `Person.image ${JSON.stringify(person.image)}`);
+    for (const path of ["/simone-penza.jpg", "/og-simone-penza.jpg"]) {
+        const res = await page.request.get(new URL(path, page.url()).href);
+        assert(res.ok() && res.headers()["content-type"].startsWith("image/jpeg"), `${path} ${res.status()}`);
+    }
+    const sitemap = await (await page.request.get(new URL("/sitemap.xml", page.url()).href)).text();
+    assert(sitemap.includes("<image:loc>https://www.simonepenza.cloud/simone-penza.jpg</image:loc>"), "sitemap senza foto");
+});
+
 // ---------------------------------------------------------------- runner
 
 async function waitForServer() {
