@@ -17,10 +17,9 @@ export const siteMeta = {
 
 export const pages = [
     { id: "about", title: "Chi sono" },
-    { id: "skills", title: "Skills e progetti" },
-    { id: "experience", title: "Esperienza" },
-    { id: "faq", title: "FAQ" },
-    { id: "contacts", title: "Contatti & CV" },
+    { id: "skills", title: "Progetti" },
+    { id: "experience", title: "Percorso" },
+    { id: "contacts", title: "Contatti" },
 ];
 
 export const profile = {
@@ -35,29 +34,6 @@ export const profile = {
     languages: ["Italiano", "Inglese"],
     updatedAt: "2026-11-18",
 };
-
-export const faqs = [
-    {
-        question: "Chi sono?",
-        answer:
-            "Sono un tecnico IT e sviluppatore web con sede a Lissone (Monza e Brianza). Sviluppo applicazioni web, gestisco database SQL e offro supporto informatico e infrastruttura IT alle aziende.",
-    },
-    {
-        question: "Dove lavoro?",
-        answer:
-            "Ho sede a Lissone (MB) e attualmente lavoro come tecnico informatico e siti web presso Infopad S.r.l. a Milano. Opero in Brianza, Monza e nell’area milanese.",
-    },
-    {
-        question: "Quali servizi IT e web offro?",
-        answer:
-            "Sviluppo e mantengo applicazioni web e CRM, progetto database SQL, offro assistenza hardware e software, Microsoft 365, WordPress, reti, VPN e infrastruttura IT.",
-    },
-    {
-        question: "Come contattarmi?",
-        answer:
-            "Via email a simone.penza06@gmail.com, telefono +39 370 136 4070, LinkedIn o GitHub: trovi tutto nella sezione Contatti del sito.",
-    },
-];
 
 export const experiences = [
     {

@@ -55,6 +55,36 @@ check("privacy-no-form", async ({ open }) => {
     assert(!/Form contatti/i.test(text), "l'informativa cita ancora il form contatti");
 });
 
+
+check("nav", async ({ open }) => {
+    const page = await open("/");
+    const labels = await page.$$eval(
+        'nav[aria-label="Navigazione principale"] a[href^="#"]:not([href="#about"][aria-label])',
+        (els) => els.map((a) => a.textContent.trim()).filter(Boolean),
+    );
+    const want = ["Chi sono", "Progetti", "Percorso", "Contatti"];
+    assert(JSON.stringify(labels) === JSON.stringify(want), `voci navbar: ${JSON.stringify(labels)}`);
+    assert(!(await page.$("#faq")), "#faq esiste ancora");
+    const faqCount = await page.$$eval('script[type="application/ld+json"]', (els) => {
+        for (const el of els) {
+            const data = JSON.parse(el.textContent);
+            const nodes = data["@graph"] ?? [data];
+            const faq = nodes.find((n) => n["@type"] === "FAQPage");
+            if (faq) return faq.mainEntity.length;
+        }
+        return 0;
+    });
+    assert(faqCount === 4, `FAQPage con ${faqCount} domande`);
+});
+
+check("old-hashes", async ({ open }) => {
+    for (const hash of ["#faq", "#skills"]) {
+        const page = await open("/" + hash);
+        assert(page.errors.length === 0, `${hash}: ${page.errors.join(" | ")}`);
+        assert(await page.$("#about"), `${hash}: #about mancante`);
+    }
+});
+
 // ---------------------------------------------------------------- runner
 
 async function waitForServer() {
