@@ -227,7 +227,6 @@
   }
 
   @layer components {
-    .animate-marquee,
     .hero-caret {
       animation: none;
     }

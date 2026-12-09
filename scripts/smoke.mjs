@@ -125,6 +125,26 @@ check("caret-reduced", async ({ open }) => {
     assert(anim === "none", `animazione cursore: ${anim}`);
 });
 
+
+check("marquee", async ({ open }) => {
+    const page = await open("/");
+    const info = await page.evaluate(() => {
+        const m = document.querySelector("#skills [data-skill-marquee]");
+        const h = document.getElementById("skills-heading");
+        if (!m || !h) return null;
+        return {
+            before: Boolean(m.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING),
+            text: m.textContent,
+        };
+    });
+    assert(info, "nastro o titolo progetti mancante");
+    assert(info.before, "il nastro non viene prima del titolo dei progetti");
+    assert(info.text.includes("React") && info.text.includes("SQL Server"), "tecnologie mancanti nel nastro");
+    const reduced = await open("/", { reducedMotion: "reduce" });
+    const anim = await reduced.$eval("[data-skill-marquee] .animate-marquee", (el) => getComputedStyle(el).animationName);
+    assert(anim === "none", `animazione nastro: ${anim}`);
+});
+
 // ---------------------------------------------------------------- runner
 
 async function waitForServer() {

@@ -1,54 +1,9 @@
 import { useContext, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronLeft, ChevronRight, Database, Network, Server } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import SkillMarquee from "../ui/SkillMarquee";
 import { pagesContext, projectsContext } from "../../context/appContext";
 
-import { FaHtml5, FaCss3Alt, FaReact, FaNodeJs, FaPhp, FaPython, FaDocker, FaGitAlt, FaJava, FaWindows, FaBootstrap, FaMicrosoft } from "react-icons/fa";
-import { IoLogoJavascript } from "react-icons/io5";
-import { RiTailwindCssFill, RiOpenaiFill } from "react-icons/ri";
-import { DiMysql, DiVisualstudio } from "react-icons/di";
-import { SiCplusplus } from "react-icons/si";
-import { GoCopilot } from "react-icons/go";
-import { BsClaude } from "react-icons/bs";
-
-function CursorIcon() {
-    return (
-        <img
-            src="/cursor-icon.svg"
-            alt=""
-            width={20}
-            height={20}
-            className="size-5 shrink-0"
-        />
-    );
-}
-
-const allSkills = [
-    { name: "HTML", icon: <FaHtml5 size={20} />, color: "orange" },
-    { name: "CSS", icon: <FaCss3Alt size={20} />, color: "lightblue" },
-    { name: "JavaScript", icon: <IoLogoJavascript size={20} />, color: "#F7DF1E" },
-    { name: "React", icon: <FaReact size={20} />, color: "#61DAFB" },
-    { name: "Tailwind CSS", icon: <RiTailwindCssFill size={20} />, color: "#06B6D4" },
-    // { name: "Bootstrap", icon: <FaBootstrap size={20} />, color: "#7952B3" },
-    { name: "Node.js", icon: <FaNodeJs size={20} />, color: "#339933" },
-    { name: "PHP", icon: <FaPhp size={20} />, color: "#777BB4" },
-    { name: "Python", icon: <FaPython size={20} />, color: "#3776AB" },
-    { name: "Java", icon: <FaJava size={20} />, color: "#007396" },
-    { name: "C++", icon: <SiCplusplus size={20} />, color: "#00599C" },
-    { name: "SQL", icon: <Database size={20} />, color: "" },
-    { name: "MySQL", icon: <DiMysql size={20} />, color: "#2496ED" },
-    { name: "SQL Server", icon: <Server size={20} />, color: "#CC2927" },
-    { name: "Windows", icon: <FaWindows size={20} />, color: "#0078D6" },
-    { name: "Reti", icon: <Network size={20} />, color: "#8c7851" },
-    { name: "Docker", icon: <FaDocker size={20} />, color: "#2496ED" },
-    { name: "Git", icon: <FaGitAlt size={20} />, color: "#F05033" },
-    { name: "Microsoft 365", icon: <FaMicrosoft size={20} />, color: "#D83B01" },
-    { name: "Visual Studio Code", icon: <DiVisualstudio size={20} />, color: "#007ACC" },
-    { name: "Cursor", icon: <CursorIcon />, color: "#000000" },
-    { name: "ChatGPT", icon: <RiOpenaiFill size={20} />, color: "#000000" },
-    { name: "Claude", icon: <BsClaude size={20} />, color: "#FF6600" },
-    { name: "GitHub Copilot", icon: <GoCopilot size={20} />, color: "#181717" },
-];
 
 const viewportOnce = { once: true, amount: 0.25 };
 
@@ -63,28 +18,6 @@ const fadeSlideVariants = {
     center: { opacity: 1 },
     exit: { opacity: 0 },
 };
-
-function SkillChip({ skill }) {
-    return (
-        <span className="flex shrink-0 items-center gap-2 text-text-secondary hover:text-text transition-colors">
-            <span aria-hidden="true" style={{ color: skill.color }}>{skill.icon}</span>
-            <span>{skill.name}</span>
-        </span>
-    );
-}
-
-function SkillRow({ hidden }) {
-    return (
-        <div
-            className="flex shrink-0 items-center gap-6 pr-6 text-sm sm:gap-10 sm:pr-10 sm:text-base"
-            aria-hidden={hidden || undefined}
-        >
-            {allSkills.map((skill) => (
-                <SkillChip key={skill.name} skill={skill} />
-            ))}
-        </div>
-    );
-}
 
 const AUTOPLAY_MS = 4500;
 
@@ -290,6 +223,8 @@ export default function Skills() {
             aria-labelledby="skills-heading"
             tabIndex={-1}
         >
+            <SkillMarquee />
+
             <motion.h2
                 id="skills-heading"
                 className="font-sans text-sm font-semibold uppercase tracking-wide text-text"
@@ -301,20 +236,6 @@ export default function Skills() {
                 {section.title}
             </motion.h2>
 
-            <motion.div
-                className="relative mt-8 mb-10 overflow-hidden py-3 sm:mt-12 sm:mb-14 sm:py-4"
-                initial={{ opacity: 0, scale: 0.98 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={viewportOnce}
-                transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-            >
-                <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-linear-to-r from-primary to-transparent sm:w-16" />
-                <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-linear-to-l from-primary to-transparent sm:w-16" />
-                <div className="flex w-max animate-marquee">
-                    <SkillRow />
-                    <SkillRow hidden />
-                </div>
-            </motion.div>
 
             <motion.div
                 className="flex flex-col gap-10 sm:gap-14 lg:flex-row lg:items-center lg:justify-between lg:gap-20"
