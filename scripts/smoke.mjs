@@ -306,6 +306,14 @@ check("photo-seo", async ({ open, assert }) => {
     assert(sitemap.includes("<image:loc>https://www.simonepenza.cloud/simone-penza.jpg</image:loc>"), "sitemap senza foto");
 });
 
+check("default-light", async ({ open, assert }) => {
+    const page = await open("/", { system: "dark" });
+    const dark = await page.evaluate(() => document.documentElement.classList.contains("dark"));
+    assert(!dark, "con il sistema in tema scuro il sito parte scuro");
+    await page.click('button[aria-label="Attiva tema scuro"]');
+    assert(await page.evaluate(() => document.documentElement.classList.contains("dark")), "il pulsante non attiva il tema scuro");
+});
+
 // ---------------------------------------------------------------- runner
 
 async function waitForServer() {
@@ -339,10 +347,11 @@ try {
     await waitForServer();
     for (const { name, fn } of selected) {
         const pages = [];
-        const open = async (path = "/", { width = 1280, theme = "light", reducedMotion = "no-preference" } = {}) => {
+        // theme: tema del sito (il tema scuro si attiva col pulsante); system: preferenza del sistema
+        const open = async (path = "/", { width = 1280, theme = "light", system = theme, reducedMotion = "no-preference" } = {}) => {
             const page = await browser.newPage({
                 viewport: { width, height: 900 },
-                colorScheme: theme,
+                colorScheme: system,
                 reducedMotion,
             });
             page.setDefaultTimeout(3000);
@@ -358,6 +367,7 @@ try {
             });
             await page.goto(BASE + path);
             await page.waitForLoadState("networkidle");
+            if (theme === "dark") await page.click('button[aria-label="Attiva tema scuro"]');
             pages.push(page);
             return page;
         };

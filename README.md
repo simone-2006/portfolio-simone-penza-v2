@@ -13,7 +13,7 @@ Repository: [simone-2006/portfolio-simone-penza-v2](https://github.com/simone-20
 | Percorso | Lavoro e formazione, su due colonne da desktop |
 | Contatti e CV | Mail, telefono, social e curriculum in PDF (nessun form) |
 
-Il tema segue la preferenza di sistema e si può invertire dalla navbar. Le animazioni rispettano `prefers-reduced-motion`.
+Il sito parte sempre in tema chiaro; il tema scuro si attiva dal pulsante nella navbar. Le animazioni rispettano `prefers-reduced-motion`.
 
 Testi, progetti, esperienze e link stanno in [`src/data/site.js`](src/data/site.js). Per aggiornare il sito basta modificare quel file.
 
