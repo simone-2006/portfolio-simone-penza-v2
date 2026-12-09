@@ -240,6 +240,15 @@ export const projects = [
         stack: "PWA",
         github: "https://github.com/simone-2006/family-plan",
     },
+    {
+        id: "forge-wp-page-builder",
+        index: "12",
+        title: "Forge",
+        blurb: "Sto costruendo un page builder per WordPress: editor a blocchi trascinabili, design del sito e controlli responsive.",
+        status: "In sviluppo",
+        stack: "WordPress · PHP · React · TypeScript",
+        github: "https://github.com/simone-2006/forge-wp-page-builder",
+    },
 ];
 
 export const contact = {

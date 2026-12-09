@@ -110,7 +110,7 @@ check("hero", async ({ open }) => {
     );
     const labels = cells.map((c) => c[0]);
     assert(JSON.stringify(labels) === JSON.stringify(["Lavoro a", "Progetti pubblici", "Trovami su"]), `etichette: ${JSON.stringify(labels)}`);
-    assert(cells[1][1] === "11 su GitHub", `seconda cella: ${cells[1][1]}`);
+    assert(cells[1][1] === "12 su GitHub", `seconda cella: ${cells[1][1]}`);
 });
 
 check("hero-wrap", async ({ open }) => {
@@ -159,7 +159,7 @@ check("index-rows", async ({ open }) => {
             status: li.querySelector("[data-status]")?.textContent.trim(),
         })),
     );
-    assert(rows.length === 11, `${rows.length} righe`);
+    assert(rows.length === 12, `${rows.length} righe`);
     rows.forEach((r, i) => {
         assert(r.n === String(i + 1).padStart(2, "0"), `riga ${i}: numero ${r.n}`);
         assert(r.name && r.blurb && r.status, `riga ${i} incompleta: ${JSON.stringify(r)}`);
