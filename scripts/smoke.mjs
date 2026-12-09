@@ -85,6 +85,46 @@ check("old-hashes", async ({ open }) => {
     }
 });
 
+
+check("hero", async ({ open }) => {
+    const page = await open("/");
+    const h = await page.$eval("#about-heading", (el) => {
+        const cs = getComputedStyle(el);
+        const caret = el.querySelector("span.hero-caret");
+        return {
+            text: el.innerText.replace(/\s+/g, " ").trim(),
+            height: el.getBoundingClientRect().height,
+            fontSize: parseFloat(cs.fontSize),
+            caretHidden: caret?.getAttribute("aria-hidden"),
+            next: el.parentElement.querySelector("p")?.textContent ?? "",
+        };
+    });
+    assert(h.text === "Simone Penza", `h1: "${h.text}"`);
+    assert(h.caretHidden === "true", "cursore mancante o non aria-hidden");
+    assert(h.fontSize >= 120, `font-size h1 ${h.fontSize}px`);
+    assert(h.height < 1.4 * h.fontSize, `h1 su più righe (${h.height}px)`);
+    const intro = await page.$eval("#about", (el) => el.innerText);
+    assert(intro.includes("Sono un tecnico IT e sviluppatore web a Lissone (MB)"), "frase answerFirst mancante");
+    const cells = await page.$$eval("[data-status-row] > div", (els) =>
+        els.map((d) => [d.querySelector("dt")?.textContent.trim(), d.querySelector("dd")?.textContent.trim()]),
+    );
+    const labels = cells.map((c) => c[0]);
+    assert(JSON.stringify(labels) === JSON.stringify(["Lavoro a", "Sto costruendo", "Progetti pubblici", "Trovami su"]), `etichette: ${JSON.stringify(labels)}`);
+    assert(cells[2][1] === "11 su GitHub", `terza cella: ${cells[2][1]}`);
+});
+
+check("hero-wrap", async ({ open }) => {
+    const page = await open("/", { width: 360 });
+    const [sw, cw] = await page.$eval("#about-heading", (el) => [el.scrollWidth, el.clientWidth]);
+    assert(sw <= cw, `h1 esce dal box a 360px: ${sw} > ${cw}`);
+});
+
+check("caret-reduced", async ({ open }) => {
+    const page = await open("/", { reducedMotion: "reduce" });
+    const anim = await page.$eval(".hero-caret", (el) => getComputedStyle(el).animationName);
+    assert(anim === "none", `animazione cursore: ${anim}`);
+});
+
 // ---------------------------------------------------------------- runner
 
 async function waitForServer() {

@@ -35,6 +35,12 @@ export const profile = {
     updatedAt: "2026-11-18",
 };
 
+/** Cosa sto facendo adesso: riga di stato sotto il nome. */
+export const now = {
+    workplace: "Infopad, Milano",
+    building: { title: "Nexo ERP", url: "https://github.com/simone-2006/Nexo-ERP" },
+};
+
 export const experiences = [
     {
         period: "Ott 2026 — ora",
