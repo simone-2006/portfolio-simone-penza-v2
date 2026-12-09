@@ -154,7 +154,7 @@ export default function Contatti() {
                     <h3 className="mt-3 mb-6 font-serif text-3xl font-semibold leading-tight text-text sm:mt-4 sm:mb-8 sm:text-5xl">
                         Il mio CV
                     </h3>
-                    <div className="flex min-w-0 flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
+                    <div className="flex min-w-0 flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-10">
                         <a
                             href={contact.cv}
                             className="block w-full max-w-[14rem] shrink-0 sm:max-w-60"
@@ -170,7 +170,7 @@ export default function Contatti() {
                             />
                         </a>
                         <motion.div
-                            className="flex min-w-0 flex-col gap-4"
+                            className="flex min-w-0 flex-col items-center gap-4 text-center sm:items-start sm:text-left"
                             initial={{ opacity: 0, y: 12 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={viewportOnce}
@@ -185,7 +185,7 @@ export default function Contatti() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 whileTap={reduceMotion ? undefined : { scale: 0.94 }}
-                                className="inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded bg-text px-5 py-2 font-semibold text-primary transition hover:opacity-80"
+                                className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded bg-text px-5 py-2 font-semibold text-primary transition hover:opacity-80"
                             >
                                 <Download size={18} aria-hidden="true" />
                                 Scarica CV
