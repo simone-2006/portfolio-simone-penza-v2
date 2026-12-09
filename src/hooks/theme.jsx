@@ -1,7 +1,8 @@
 import { useCallback, useContext, useLayoutEffect, useMemo, useState } from "react";
 import { themeContext } from "../context/appContext";
 
-const INITIAL_THEME = window.matchMedia('(prefers-color-scheme: dark)').matches ? "dark" : "light"
+// Il sito parte sempre in tema chiaro; il tema scuro si attiva dal pulsante nella navbar.
+const INITIAL_THEME = "light";
 
 export function ThemeProvider({ children }) {
     const [theme, setTheme] = useState(INITIAL_THEME);

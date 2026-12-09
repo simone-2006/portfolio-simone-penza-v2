@@ -42,6 +42,7 @@
 
 @layer theme {
   .dark {
+    color-scheme: dark;
     --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
     --font-serif: "Playfair Display", ui-serif, Georgia, serif;
     --animate-marquee: marquee 42s linear infinite;

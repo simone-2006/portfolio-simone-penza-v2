@@ -22,21 +22,31 @@ export default function AboutMe() {
             tabIndex={-1}
         >
             <motion.div
-                className="flex min-w-0 flex-col gap-6 sm:gap-8"
+                className="grid min-w-0 gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
             >
                 <h1
                     id="about-heading"
-                    className="hero-name font-serif font-semibold text-text lg:whitespace-nowrap"
+                    className="hero-name font-serif font-semibold text-text lg:col-start-1 lg:whitespace-nowrap"
                 >
                     <span className="block lg:inline">{profile.firstName}</span>{" "}
                     {profile.lastName}
                     <span aria-hidden="true" className="hero-caret" />
                 </h1>
 
-                <p className="max-w-[60ch] text-lg leading-relaxed text-text-secondary sm:text-xl">
+                <img
+                    data-portrait
+                    src="/simone-penza.jpg"
+                    alt="Simone Penza"
+                    width="640"
+                    height="640"
+                    fetchPriority="high"
+                    className="size-36 rounded border border-border-color bg-surface object-cover sm:size-48 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:size-44 lg:self-center xl:size-64 2xl:size-72"
+                />
+
+                <p className="max-w-[60ch] text-lg leading-relaxed text-text-secondary sm:text-xl lg:col-start-1">
                     {profile.answerFirst}
                 </p>
             </motion.div>
