@@ -154,6 +154,7 @@ export const projects = [
         status: "Online",
         stack: "React · Vite",
         github: "https://github.com/simone-2006/react-task",
+        live: "https://reacttaskdemo.simonepenza.cloud",
         image: "react_task_anteprima.png",
     },
     {
@@ -164,6 +165,7 @@ export const projects = [
         status: "Demo",
         stack: "React · Supabase",
         github: "https://github.com/simone-2006/flowmoney-demo/tree/main",
+        live: "https://flowmoneydemo.simonepenza.cloud",
         image: "flowmoney_anteprima.png",
     },
     {
@@ -184,6 +186,7 @@ export const projects = [
         status: "Online",
         stack: "React · Vite · Python",
         github: "https://github.com/simone-2006/dropeasy",
+        live: "https://dropeasy.vercel.app",
     },
     {
         id: "nms26",
@@ -212,6 +215,7 @@ export const projects = [
         status: "Online",
         stack: "HTML · CSS · QR code",
         github: "https://github.com/simone-2006/contacts-simone",
+        live: "https://contacts.simonepenza.cloud",
     },
     {
         id: "ticketing-easy",
@@ -239,6 +243,15 @@ export const projects = [
         status: "Demo",
         stack: "PWA",
         github: "https://github.com/simone-2006/family-plan",
+    },
+    {
+        id: "forge-wp-page-builder",
+        index: "12",
+        title: "Forge",
+        blurb: "Sto costruendo un page builder per WordPress: editor a blocchi trascinabili, design del sito e controlli responsive.",
+        status: "In sviluppo",
+        stack: "WordPress · PHP · React · TypeScript",
+        github: "https://github.com/simone-2006/forge-wp-page-builder",
     },
 ];
 

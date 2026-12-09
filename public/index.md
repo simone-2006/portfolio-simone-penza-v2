@@ -44,6 +44,7 @@ Diploma in informatica: programmazione (Java, C++, PHP, JavaScript), database SQ
 - Dropeasy — trasferimento file telefono → PC (React, Vite, Python)
 - NMS26 — monitoraggio LAN (ping, latenza, storico up/down)
 - Ollama chatbot — chat locale con modello Ollama
+- Forge — page builder per WordPress a blocchi (PHP, React, TypeScript), in sviluppo
 
 ## Contatti
 

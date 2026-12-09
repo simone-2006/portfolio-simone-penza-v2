@@ -110,7 +110,7 @@ check("hero", async ({ open }) => {
     );
     const labels = cells.map((c) => c[0]);
     assert(JSON.stringify(labels) === JSON.stringify(["Lavoro a", "Progetti pubblici", "Trovami su"]), `etichette: ${JSON.stringify(labels)}`);
-    assert(cells[1][1] === "11 su GitHub", `seconda cella: ${cells[1][1]}`);
+    assert(cells[1][1] === "12 su GitHub", `seconda cella: ${cells[1][1]}`);
 });
 
 check("hero-wrap", async ({ open }) => {
@@ -159,7 +159,7 @@ check("index-rows", async ({ open }) => {
             status: li.querySelector("[data-status]")?.textContent.trim(),
         })),
     );
-    assert(rows.length === 11, `${rows.length} righe`);
+    assert(rows.length === 12, `${rows.length} righe`);
     rows.forEach((r, i) => {
         assert(r.n === String(i + 1).padStart(2, "0"), `riga ${i}: numero ${r.n}`);
         assert(r.name && r.blurb && r.status, `riga ${i} incompleta: ${JSON.stringify(r)}`);
@@ -199,7 +199,9 @@ check("index-mobile", async ({ open }) => {
     const btn = (id) => `#skills li[data-project="${id}"] button`;
     await page.click(btn("dropeasy"));
     assert((await page.getAttribute(btn("dropeasy"), "aria-expanded")) === "true", "dropeasy non espansa");
-    const link = await page.$eval('#skills li[data-project="dropeasy"] a', (a) => [a.textContent.trim(), a.href]);
+    const link = await page.$$eval('#skills li[data-project="dropeasy"] a', (as) =>
+        as.map((a) => [a.textContent.trim(), a.href]).find(([t]) => t.startsWith("Apri su GitHub")) ?? [],
+    );
     assert(link[0].startsWith("Apri su GitHub") && link[1] === "https://github.com/simone-2006/dropeasy", `link: ${link}`);
     await page.click(btn("react-task"));
     assert((await page.getAttribute(btn("dropeasy"), "aria-expanded")) === "false", "dropeasy resta espansa");
@@ -241,6 +243,34 @@ check("experience-cols", async ({ open, assert }) => {
     assert(wide.section.x > wide.title.x + wide.title.width, "a 1280px le sottosezioni non sono a destra del titolo");
     const narrow = await layout(375);
     assert(narrow.section.y > narrow.title.y + narrow.title.height, "a 375px le sottosezioni non stanno sotto il titolo");
+});
+
+check("live-links", async ({ open, assert }) => {
+    const page = await open("/");
+    const live = {
+        "react-task": "https://reacttaskdemo.simonepenza.cloud/",
+        flowmoney: "https://flowmoneydemo.simonepenza.cloud/",
+        dropeasy: "https://dropeasy.vercel.app/",
+        "contacts-simone": "https://contacts.simonepenza.cloud/",
+    };
+    const siteLink = () =>
+        page.$$eval("aside[data-project-preview] a", (as) =>
+            as.filter((a) => a.textContent.trim().startsWith("Apri il sito")).map((a) => [a.href, a.target, a.rel]),
+        );
+    for (const [id, url] of Object.entries(live)) {
+        await page.hover(`#skills li[data-project="${id}"] button`);
+        const links = await siteLink();
+        assert(links.length === 1 && links[0][0] === url, `${id}: ${JSON.stringify(links)}`);
+        assert(links[0][1] === "_blank" && links[0][2].includes("noopener"), `${id}: target/rel`);
+    }
+    for (const id of ["nms26", "nexo-erp"]) {
+        await page.hover(`#skills li[data-project="${id}"] button`);
+        assert((await siteLink()).length === 0, `${id} non dovrebbe avere il link al sito`);
+    }
+    const mobile = await open("/", { width: 375 });
+    await mobile.click('#skills li[data-project="contacts-simone"] button');
+    const m = await mobile.$$eval('#skills li[data-project="contacts-simone"] a', (as) => as.map((a) => a.textContent.trim()));
+    assert(m.some((t) => t.startsWith("Apri il sito")), `mobile: ${m}`);
 });
 
 // ---------------------------------------------------------------- runner
