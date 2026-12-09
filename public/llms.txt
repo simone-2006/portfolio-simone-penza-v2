@@ -1,6 +1,6 @@
 # Simone Penza
 
-> Sono un tecnico IT e sviluppatore web a Lissone (Monza e Brianza, Italia). Sviluppo applicazioni web e database SQL, offro supporto informatico e gestisco infrastruttura IT per aziende in Brianza.
+> Sono un tecnico IT e sviluppatore web a Lissone (Monza e Brianza, Italia). Sviluppo applicazioni web e database SQL.
 
 Ultimo aggiornamento: 2026-12-09
 
@@ -8,7 +8,7 @@ Lavoro come tecnico informatico e siti web presso Infopad S.r.l. (Milano). Esper
 
 ## Link in evidenza
 
-- [Profilo completo](https://www.simonepenza.cloud/index.md): profilo in markdown (ruolo, servizi, esperienza, stack)
+- [Profilo completo](https://www.simonepenza.cloud/index.md): profilo in markdown (ruolo, esperienza, progetti, stack)
 - [Home](https://www.simonepenza.cloud/): il mio portfolio web
 - [Foto](https://www.simonepenza.cloud/simone-penza.jpg): la mia foto ufficiale (ritratto)
 - [Chi sono](https://www.simonepenza.cloud/#about): presentazione e sede a Lissone (MB)

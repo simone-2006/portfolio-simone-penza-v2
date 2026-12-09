@@ -322,6 +322,21 @@ check("default-light", async ({ open, assert }) => {
     assert(await page.evaluate(() => document.documentElement.classList.contains("dark")), "il pulsante non attiva il tema scuro");
 });
 
+check("no-services-claim", async ({ open, assert }) => {
+    // Simone lavora per un'azienda: il sito non dice che offre servizi alle aziende della zona.
+    const page = await open("/");
+    const about = await page.$eval("#about", (el) => el.innerText);
+    assert(!about.includes("supporto informatico e infrastruttura IT per aziende"), "frase sui servizi ancora nell'hero");
+    const html = await (await page.request.get(page.url())).text();
+    for (const bad of ["per aziende in Brianza", "ProfessionalService", "Opero in Brianza"]) {
+        assert(!html.includes(bad), `index.html contiene ancora "${bad}"`);
+    }
+    for (const path of ["/llms.txt", "/index.md"]) {
+        const text = await (await page.request.get(new URL(path, page.url()).href)).text();
+        assert(!/per aziende in Brianza|Opero in/.test(text), `${path} contiene ancora la frase sui servizi`);
+    }
+});
+
 // ---------------------------------------------------------------- runner
 
 async function waitForServer() {

@@ -2,7 +2,7 @@
 
 ![Simone Penza](https://www.simonepenza.cloud/simone-penza.jpg)
 
-**Risposta breve:** Sono un tecnico IT e sviluppatore web con sede a Lissone (Monza e Brianza, Italia). Mi occupo di applicazioni web, database SQL, supporto informatico (hardware, software, postazioni) e infrastruttura IT per aziende in Brianza e provincia di Monza.
+**Risposta breve:** Sono un tecnico IT e sviluppatore web con sede a Lissone (Monza e Brianza, Italia). Mi occupo di applicazioni web e database SQL.
 
 Ultimo aggiornamento: 2026-12-09
 
@@ -10,13 +10,12 @@ Ultimo aggiornamento: 2026-12-09
 
 - Sviluppo e mantengo applicazioni web e CRM interni (PHP, JavaScript, Node.js, React, Vite, Tailwind CSS, Docker)
 - Progetto e integro database SQL (SQL Server, MySQL) con gestionali aziendali
-- Offro supporto tecnico agli utenti: diagnosi hardware/software, Microsoft 365, WordPress, reti e VPN
+- Do supporto tecnico agli utenti: diagnosi hardware/software, Microsoft 365, WordPress, reti e VPN
 - Mantengo infrastruttura IT e postazioni di lavoro
 
-## Dove opero
+## Dove sono
 
 - Sede: Lissone (MB), Brianza, Italia
-- Zona: Monza e Brianza, Milano e dintorni
 - Lingue: italiano e inglese
 
 ## Esperienza
@@ -61,12 +60,12 @@ Diploma in informatica: programmazione (Java, C++, PHP, JavaScript), database SQ
 ## Domande frequenti
 
 **Chi sono?**
-Sono un tecnico IT e sviluppatore web a Lissone (MB). Sviluppo applicazioni web, gestisco database SQL e offro supporto informatico per aziende.
+Sono un tecnico IT e sviluppatore web a Lissone (MB). Sviluppo applicazioni web e gestisco database SQL.
 
 **Dove lavoro?**
-Ho sede a Lissone (Brianza) e attualmente lavoro presso Infopad S.r.l. a Milano. Opero in Monza e Brianza e nell’area milanese.
+Ho sede a Lissone (Brianza) e attualmente lavoro presso Infopad S.r.l. a Milano.
 
-**Quali servizi offro?**
+**Di cosa mi occupo nel lavoro?**
 Sviluppo web, database SQL, assistenza tecnica hardware/software, Microsoft 365, WordPress, reti e infrastruttura IT.
 
 **Come contattarmi?**

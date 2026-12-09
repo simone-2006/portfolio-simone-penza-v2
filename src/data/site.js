@@ -4,7 +4,7 @@ export const siteMeta = {
     url: "https://www.simonepenza.cloud",
     title: "Simone Penza — Tecnico IT e sviluppatore web a Lissone (MB)",
     description:
-        "Sono Simone Penza, tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di applicazioni web, database SQL, supporto informatico e infrastruttura per aziende in Brianza e Monza.",
+        "Sono Simone Penza, tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di applicazioni web e database SQL.",
     locale: "it_IT",
     geo: {
         locality: "Lissone",
@@ -29,7 +29,7 @@ export const profile = {
     location: "Lissone, MB",
     /** Prima risposta utile per utenti e motori generativi (answer-first). */
     answerFirst:
-        "Sono un tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di applicazioni web, database SQL, supporto informatico e infrastruttura IT per aziende in Brianza e Monza.",
+        "Sono un tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di applicazioni web e database SQL.",
     bio: "Lavoro su applicazioni web e CRM interni, database SQL, postazioni di lavoro, Microsoft 365, reti e manutenzione infrastruttura. Ho sede a Lissone; esperienza recente a Milano, Desio e Brugherio.",
     languages: ["Italiano", "Inglese"],
     updatedAt: "2026-12-09",
