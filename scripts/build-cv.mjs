@@ -1,6 +1,7 @@
 // Genera il CV dal sorgente cv/cv.html:
-//   public/CV_penza_simone.pdf  (A4, una pagina)
-//   public/CV_anteprima.png     (anteprima mostrata nella sezione Contatti)
+//   cv/CV_penza_simone.pdf  (A4, una pagina)
+//   cv/CV_anteprima.png     (anteprima)
+// Per ora resta da parte: il sito usa ancora il CV in public/. Per pubblicarlo copia i due file in public/.
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
@@ -21,8 +22,8 @@ try {
         return [...document.querySelectorAll("aside > *, main > *")].some((el) => el.getBoundingClientRect().bottom > bottom - 4);
     });
     if (overflow) throw new Error("il CV non sta in una pagina A4");
-    await page.pdf({ path: resolve(root, "public/CV_penza_simone.pdf"), format: "A4", printBackground: true, preferCSSPageSize: true });
-    await page.screenshot({ path: resolve(root, "public/CV_anteprima.png"), clip: { x: 0, y: 0, width: 794, height: 1123 } });
+    await page.pdf({ path: resolve(root, "cv/CV_penza_simone.pdf"), format: "A4", printBackground: true, preferCSSPageSize: true });
+    await page.screenshot({ path: resolve(root, "cv/CV_anteprima.png"), clip: { x: 0, y: 0, width: 794, height: 1123 } });
     console.log("CV generato");
 } finally {
     await browser.close();
