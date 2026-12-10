@@ -372,20 +372,6 @@ check("person-sameas", async ({ open, assert }) => {
     }
 });
 
-check("cv-pdf", async ({ open, assert }) => {
-    // Il CV è generato da cv/cv.html (npm run cv): una pagina A4 con i link aggiornati.
-    const page = await open("/");
-    const res = await page.request.get(new URL("/CV_penza_simone.pdf", page.url()).href);
-    assert(res.ok() && res.headers()["content-type"] === "application/pdf", `PDF ${res.status()}`);
-    const pdf = (await res.body()).toString("latin1");
-    assert(/\/Type\s*\/Pages[^>]*\/Count 1\b/.test(pdf), "il CV non è di una pagina");
-    for (const uri of ["https://www.linkedin.com/in/simonepenza/", "https://github.com/simone-2006"]) {
-        assert(pdf.includes(`(${uri})`), `il CV non linka ${uri}`);
-    }
-    const preview = await page.request.get(new URL("/CV_anteprima.png", page.url()).href);
-    assert(preview.ok() && (await preview.body()).length < 400_000, "anteprima del CV mancante o troppo pesante");
-});
-
 check("cv-centered", async ({ open, assert }) => {
     const page = await open("/", { width: 375 });
     const img = page.locator('#contacts img[alt="Anteprima del mio curriculum"]');
