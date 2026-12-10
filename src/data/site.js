@@ -263,7 +263,7 @@ export const contact = {
     cvPreview: "CV_anteprima.png",
     social: {
         linkedin: {
-            url: "https://www.linkedin.com/in/simone-penza-604031388/",
+            url: "https://www.linkedin.com/in/simonepenza/",
             icon: FaLinkedin,
             username: "Simone Penza",
             label: "LinkedIn",

@@ -52,7 +52,7 @@ Diploma in informatica: programmazione (Java, C++, PHP, JavaScript), database SQ
 - Sito: https://www.simonepenza.cloud/
 - Email: simone.penza06@gmail.com
 - Telefono: +39 370 136 4070
-- LinkedIn: https://www.linkedin.com/in/simone-penza-604031388/
+- LinkedIn: https://www.linkedin.com/in/simonepenza/
 - GitHub: https://github.com/simone-2006
 - CV: https://www.simonepenza.cloud/CV_penza_simone.pdf
 - Privacy: https://www.simonepenza.cloud/#privacy

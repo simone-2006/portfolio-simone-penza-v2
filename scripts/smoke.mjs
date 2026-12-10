@@ -355,6 +355,23 @@ check("forge-private", async ({ open, assert }) => {
     assert(!m.some((t) => t.startsWith("Apri su GitHub")), `mobile: ${m}`);
 });
 
+check("person-sameas", async ({ open, assert }) => {
+    // Google collega sito e profili alla stessa persona tramite Person.sameAs.
+    const LINKEDIN = "https://www.linkedin.com/in/simonepenza/";
+    const page = await open("/");
+    const graph = JSON.parse(await page.$eval('script[type="application/ld+json"]', (el) => el.textContent))["@graph"];
+    const person = graph.find((n) => n["@type"] === "Person");
+    for (const url of [LINKEDIN, "https://github.com/simone-2006"]) {
+        assert(person.sameAs?.includes(url), `sameAs senza ${url}: ${JSON.stringify(person.sameAs)}`);
+    }
+    const hrefs = await page.$$eval("a", (as) => as.map((a) => a.href));
+    assert(hrefs.includes(LINKEDIN), "il link LinkedIn visibile non punta al nuovo profilo");
+    for (const path of ["/", "/llms.txt", "/index.md"]) {
+        const text = await (await page.request.get(new URL(path, page.url()).href)).text();
+        assert(!text.includes("simone-penza-604031388"), `${path} usa ancora il vecchio LinkedIn`);
+    }
+});
+
 check("cv-centered", async ({ open, assert }) => {
     const page = await open("/", { width: 375 });
     const img = page.locator('#contacts img[alt="Anteprima del mio curriculum"]');
