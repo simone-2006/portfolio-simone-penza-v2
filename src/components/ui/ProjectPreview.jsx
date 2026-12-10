@@ -37,16 +37,18 @@ export default function ProjectPreview({ project, headingLevel = "h3" }) {
                         <span className="sr-only"> (si apre in una nuova scheda)</span>
                     </a>
                 ) : null}
-                <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-text underline decoration-border-color underline-offset-4 transition-colors hover:decoration-accent-secondary"
-                >
-                    Apri su GitHub
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                    <span className="sr-only"> (si apre in una nuova scheda)</span>
-                </a>
+                {project.github ? (
+                    <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-text underline decoration-border-color underline-offset-4 transition-colors hover:decoration-accent-secondary"
+                    >
+                        Apri su GitHub
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                        <span className="sr-only"> (si apre in una nuova scheda)</span>
+                    </a>
+                ) : null}
             </div>
         </div>
     );

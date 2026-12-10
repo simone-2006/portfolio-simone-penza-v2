@@ -36,7 +36,7 @@ export default function StatusRow() {
             className="grid grid-cols-1 gap-x-6 border-t border-b border-t-text border-b-border-color sm:grid-cols-3 md:gap-x-0"
         >
             <Cell label="Lavoro a">{now.workplace}</Cell>
-            <Cell label="Progetti pubblici">{projects.length} su GitHub</Cell>
+            <Cell label="Progetti pubblici">{projects.filter((p) => p.github).length} su GitHub</Cell>
             <Cell label="Trovami su">
                 <ExternalLink href={linkedin.url}>{linkedin.label}</ExternalLink>
                 {" · "}
