@@ -251,7 +251,7 @@ export const projects = [
         blurb: "Sto costruendo un page builder per WordPress: editor a blocchi trascinabili, design del sito e controlli responsive.",
         status: "In sviluppo",
         stack: "WordPress · PHP · React · TypeScript",
-        github: "https://github.com/simone-2006/forge-wp-page-builder",
+        // Repository privato finché è in sviluppo: niente link GitHub.
     },
 ];
 

@@ -110,7 +110,7 @@ check("hero", async ({ open }) => {
     );
     const labels = cells.map((c) => c[0]);
     assert(JSON.stringify(labels) === JSON.stringify(["Lavoro a", "Progetti pubblici", "Trovami su"]), `etichette: ${JSON.stringify(labels)}`);
-    assert(cells[1][1] === "12 su GitHub", `seconda cella: ${cells[1][1]}`);
+    assert(cells[1][1] === "11 su GitHub", `seconda cella: ${cells[1][1]}`);
 });
 
 check("hero-wrap", async ({ open }) => {
@@ -337,6 +337,22 @@ check("no-services-claim", async ({ open, assert }) => {
         const text = await (await page.request.get(new URL(path, page.url()).href)).text();
         assert(!/per aziende in Brianza|Opero in/.test(text), `${path} contiene ancora la frase sui servizi`);
     }
+});
+
+check("forge-private", async ({ open, assert }) => {
+    // Forge è in sviluppo e il suo repository resta privato: nessun link che porterebbe a un 404.
+    const page = await open("/");
+    const html = await (await page.request.get(page.url())).text();
+    assert(!html.includes("forge-wp-page-builder\""), "index.html linka il repository di Forge");
+    await page.hover('#skills li[data-project="forge-wp-page-builder"] button');
+    const links = await page.$$eval("aside[data-project-preview] a", (as) => as.map((a) => a.href));
+    assert(!links.some((h) => h.includes("forge-wp-page-builder")), `anteprima Forge: ${links}`);
+    const all = await page.$$eval("a", (as) => as.map((a) => a.href));
+    assert(!all.some((h) => h.includes("github.com/simone-2006/forge")), "c'è ancora un link al repository di Forge");
+    const mobile = await open("/", { width: 375 });
+    await mobile.click('#skills li[data-project="forge-wp-page-builder"] button');
+    const m = await mobile.$$eval('#skills li[data-project="forge-wp-page-builder"] a', (as) => as.map((a) => a.textContent.trim()));
+    assert(!m.some((t) => t.startsWith("Apri su GitHub")), `mobile: ${m}`);
 });
 
 check("cv-centered", async ({ open, assert }) => {
