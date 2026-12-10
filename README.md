@@ -43,10 +43,12 @@ Vite stampa l’indirizzo locale, di solito `http://localhost:5173`.
 | `npm run build` | Build di produzione in `dist/` |
 | `npm run preview` | Anteprima della build |
 | `npm run lint` | Controllo con Oxlint |
+| `npm run cv` | Rigenera `public/CV_penza_simone.pdf` e `public/CV_anteprima.png` da `cv/cv.html` (serve Playwright) |
 
 ## Struttura
 
 ```text
+cv/cv.html       sorgente del CV (stile del sito)
 public/          immagini, CV e favicon
 src/
   data/site.js   contenuti del sito
