@@ -1,6 +1,11 @@
 {
   "rewrites": [
-    { "source": "/competenze", "destination": "/competenze/index.html" }
+    { "source": "/progetti", "destination": "/progetti/index.html" },
+    { "source": "/competenze", "destination": "/competenze/index.html" },
+    { "source": "/percorso", "destination": "/percorso/index.html" },
+    { "source": "/contatti", "destination": "/contatti/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/accessibilita", "destination": "/accessibilita/index.html" }
   ],
   "headers": [
     {

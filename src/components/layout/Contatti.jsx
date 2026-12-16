@@ -42,7 +42,7 @@ export default function Contatti() {
             aria-labelledby="contacts-heading"
             tabIndex={-1}
         >
-            <motion.h2
+            <motion.h1
                 id="contacts-heading"
                 className="font-sans text-sm font-semibold uppercase tracking-wide text-text"
                 initial={{ opacity: 0, x: -24 }}
@@ -51,7 +51,7 @@ export default function Contatti() {
                 transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
             >
                 {section.title}
-            </motion.h2>
+            </motion.h1>
 
             <motion.div
                 className="mt-8 flex min-w-0 flex-col gap-12 sm:mt-12 sm:gap-16 lg:flex-row lg:justify-between lg:gap-20"

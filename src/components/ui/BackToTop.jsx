@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUp } from "lucide-react";
 
-export default function BackToTop({ targetId = "about" }) {
+export default function BackToTop({ targetId = "main-content" }) {
     const reduceMotion = useReducedMotion();
     const [visible, setVisible] = useState(false);
 
@@ -20,18 +20,10 @@ export default function BackToTop({ targetId = "about" }) {
         };
     }, []);
 
-    const scrollToAbout = () => {
-        const about = document.getElementById(targetId);
-        if (!about) return;
-
+    const scrollToTop = () => {
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (window.location.hash !== `#${targetId}`) {
-            history.pushState(null, "", `#${targetId}`);
-        }
-        about.scrollIntoView({
-            behavior: reduceMotion ? "auto" : "smooth",
-            block: "start",
-        });
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        document.getElementById(targetId)?.focus({ preventScroll: true });
     };
 
     return (
@@ -39,7 +31,7 @@ export default function BackToTop({ targetId = "about" }) {
             {visible ? (
                 <motion.button
                     type="button"
-                    onClick={scrollToAbout}
+                    onClick={scrollToTop}
                     aria-label="Torna su"
                     initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.92 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}

@@ -180,9 +180,9 @@ const sections = [
     },
 ];
 
-export default function Privacy({ onBack }) {
+export default function Privacy() {
     return (
-        <motion.main
+        <motion.div
             id="privacy"
             className="page-section mx-auto min-h-[70vh] max-w-3xl outline-none"
             initial={{ opacity: 0, y: 12 }}
@@ -214,14 +214,13 @@ export default function Privacy({ onBack }) {
             </div>
 
             <p className="mt-16">
-                <button
-                    type="button"
-                    onClick={onBack}
-                    className="cursor-pointer rounded bg-text px-5 py-2 font-semibold text-primary transition hover:opacity-80"
+                <a
+                    href="/"
+                    className="inline-block rounded bg-text px-5 py-2 font-semibold text-primary transition hover:opacity-80"
                 >
                     Torna al portfolio
-                </button>
+                </a>
             </p>
-        </motion.main>
+        </motion.div>
     );
 }

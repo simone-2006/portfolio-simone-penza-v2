@@ -38,7 +38,7 @@ export default function Experience() {
             aria-labelledby="experience-heading"
             tabIndex={-1}
         >
-            <motion.h2
+            <motion.h1
                 id="experience-heading"
                 className="font-serif text-3xl font-semibold text-text sm:text-4xl"
                 initial={{ opacity: 0, x: -24 }}
@@ -47,7 +47,7 @@ export default function Experience() {
                 transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
             >
                 {section.title}
-            </motion.h2>
+            </motion.h1>
 
             <motion.div
                 className="mt-10 w-full min-w-0 space-y-6"

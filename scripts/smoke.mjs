@@ -30,18 +30,19 @@ check("loads", async ({ open }) => {
 });
 
 check("no-overflow", async ({ open }) => {
-    for (const width of [360, 768, 1280]) {
-        for (const theme of ["light", "dark"]) {
-            const page = await open("/", { width, theme });
-            const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
-            assert(sw <= iw, `scroll orizzontale a ${width}px (${theme}): ${sw} > ${iw}`);
+    for (const path of ["/", "/progetti", "/percorso", "/contatti", "/privacy", "/accessibilita"]) {
+        for (const width of [360, 768, 1280]) {
+            for (const theme of ["light", "dark"]) {
+                const page = await open(path, { width, theme });
+                const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+                assert(sw <= iw, `${path}: scroll orizzontale a ${width}px (${theme}): ${sw} > ${iw}`);
+            }
         }
     }
 });
 
-
 check("no-form", async ({ open }) => {
-    const page = await open("/");
+    const page = await open("/contatti");
     const n = await page.$$eval("#contacts form, #contacts input, #contacts textarea", (els) => els.length);
     assert(n === 0, `${n} elementi di form in #contacts`);
     assert(await page.$('#contacts a[href^="mailto:"]'), "manca il link email");
@@ -49,7 +50,7 @@ check("no-form", async ({ open }) => {
 });
 
 check("privacy-no-form", async ({ open }) => {
-    const page = await open("/#privacy");
+    const page = await open("/privacy");
     const text = await page.$eval("#privacy", (el) => el.innerText);
     assert(!/EmailJS/i.test(text), "l'informativa cita ancora EmailJS");
     assert(!/Form contatti/i.test(text), "l'informativa cita ancora il form contatti");
@@ -58,11 +59,10 @@ check("privacy-no-form", async ({ open }) => {
 
 check("nav", async ({ open }) => {
     const page = await open("/");
-    const labels = await page.$$eval(
-        'nav[aria-label="Navigazione principale"] a[href^="#"]:not([href="#about"][aria-label])',
-        (els) => els.map((a) => a.textContent.trim()).filter(Boolean),
+    const labels = await page.$$eval('nav[aria-label="Navigazione principale"] .lg\\:flex a', (els) =>
+        els.map((a) => [a.textContent.trim(), a.getAttribute("href")]),
     );
-    const want = ["Chi sono", "Progetti", "Percorso", "Contatti"];
+    const want = [["Chi sono", "/"], ["Progetti", "/progetti"], ["Competenze", "/competenze"], ["Percorso", "/percorso"], ["Contatti", "/contatti"]];
     assert(JSON.stringify(labels) === JSON.stringify(want), `voci navbar: ${JSON.stringify(labels)}`);
     assert(!(await page.$("#faq")), "#faq esiste ancora");
     const faqCount = await page.$$eval('script[type="application/ld+json"]', (els) => {
@@ -78,13 +78,19 @@ check("nav", async ({ open }) => {
 });
 
 check("old-hashes", async ({ open }) => {
-    for (const hash of ["#faq", "#skills"]) {
+    // I vecchi link del sito a pagina unica portano alla pagina nuova.
+    const moves = { "#skills": "/progetti", "#experience": "/percorso", "#contacts": "/contatti", "#privacy": "/privacy", "#accessibilita": "/accessibilita" };
+    for (const [hash, path] of Object.entries(moves)) {
         const page = await open("/" + hash);
+        await page.waitForURL((u) => u.pathname === path);
         assert(page.errors.length === 0, `${hash}: ${page.errors.join(" | ")}`);
+    }
+    for (const hash of ["#faq", "#about"]) {
+        const page = await open("/" + hash);
+        assert(new URL(page.url()).pathname === "/", `${hash} porta a ${page.url()}`);
         assert(await page.$("#about"), `${hash}: #about mancante`);
     }
 });
-
 
 check("hero", async ({ open }) => {
     const page = await open("/");
@@ -127,7 +133,7 @@ check("caret-reduced", async ({ open }) => {
 
 
 check("marquee", async ({ open }) => {
-    const page = await open("/");
+    const page = await open("/progetti");
     const info = await page.evaluate(() => {
         const m = document.querySelector("#skills [data-skill-marquee]");
         const h = document.getElementById("skills-heading");
@@ -140,7 +146,7 @@ check("marquee", async ({ open }) => {
     assert(info, "nastro o titolo progetti mancante");
     assert(info.before, "il nastro non viene prima del titolo dei progetti");
     assert(info.text.includes("React") && info.text.includes("SQL Server"), "tecnologie mancanti nel nastro");
-    const reduced = await open("/", { reducedMotion: "reduce" });
+    const reduced = await open("/progetti", { reducedMotion: "reduce" });
     const anim = await reduced.$eval("[data-skill-marquee] .animate-marquee", (el) => getComputedStyle(el).animationName);
     assert(anim === "none", `animazione nastro: ${anim}`);
 });
@@ -150,7 +156,7 @@ const previewTitle = (page) =>
     page.$eval("aside[data-project-preview] [data-preview-title]", (el) => el.textContent.trim());
 
 check("index-rows", async ({ open }) => {
-    const page = await open("/");
+    const page = await open("/progetti");
     const rows = await page.$$eval("#skills li[data-project]", (els) =>
         els.map((li) => ({
             n: li.querySelector("[data-n]")?.textContent.trim(),
@@ -167,7 +173,7 @@ check("index-rows", async ({ open }) => {
 });
 
 check("index-desktop", async ({ open }) => {
-    const page = await open("/");
+    const page = await open("/progetti");
     assert(!(await page.$('[aria-roledescription="carousel"]')), "il carosello esiste ancora");
     await page.hover('#skills li[data-project="flowmoney"] button');
     assert((await previewTitle(page)) === "Flowmoney", `anteprima: ${await previewTitle(page)}`);
@@ -176,7 +182,7 @@ check("index-desktop", async ({ open }) => {
 });
 
 check("index-keyboard", async ({ open }) => {
-    const page = await open("/");
+    const page = await open("/progetti");
     await page.focus('#skills li[data-project="react-task"] button');
     for (let i = 0; i < 20; i++) {
         const id = await page.evaluate(() => document.activeElement.closest("li[data-project]")?.dataset.project);
@@ -193,7 +199,7 @@ check("index-keyboard", async ({ open }) => {
 });
 
 check("index-mobile", async ({ open }) => {
-    const page = await open("/", { width: 375 });
+    const page = await open("/progetti", { width: 375 });
     const asideVisible = await page.$eval("aside[data-project-preview]", (el) => el.offsetParent !== null).catch(() => false);
     assert(!asideVisible, "pannello laterale visibile su mobile");
     const btn = (id) => `#skills li[data-project="${id}"] button`;
@@ -208,7 +214,7 @@ check("index-mobile", async ({ open }) => {
 });
 
 check("preview-fallback", async ({ open }) => {
-    const page = await open("/");
+    const page = await open("/progetti");
     await page.hover('#skills li[data-project="ollama-chatbot"] button');
     const info = await page.$eval("aside[data-project-preview]", (el) => ({
         img: Boolean(el.querySelector("img")),
@@ -219,7 +225,7 @@ check("preview-fallback", async ({ open }) => {
 });
 
 check("index-dark-contrast", async ({ open }) => {
-    const page = await open("/", { theme: "dark" });
+    const page = await open("/progetti", { theme: "dark" });
     await page.hover('#skills li[data-project="flowmoney"] button');
     const colors = await page.$eval('#skills li[data-project="flowmoney"] button', (b) =>
         [...b.querySelectorAll("*")].map((el) => getComputedStyle(el).color),
@@ -229,7 +235,7 @@ check("index-dark-contrast", async ({ open }) => {
 
 check("experience-cols", async ({ open, assert }) => {
     const layout = async (width) => {
-        const page = await open("/", { width });
+        const page = await open("/percorso", { width });
         const heading = (await page.locator("#experience-heading").textContent()).trim();
         assert(heading === "Percorso", `titolo sezione "${heading}"`);
         const card = page.locator("#experience h3").first();
@@ -246,7 +252,7 @@ check("experience-cols", async ({ open, assert }) => {
 });
 
 check("live-links", async ({ open, assert }) => {
-    const page = await open("/");
+    const page = await open("/progetti");
     const live = {
         "react-task": "https://reacttaskdemo.simonepenza.cloud/",
         flowmoney: "https://flowmoneydemo.simonepenza.cloud/",
@@ -267,7 +273,7 @@ check("live-links", async ({ open, assert }) => {
         await page.hover(`#skills li[data-project="${id}"] button`);
         assert((await siteLink()).length === 0, `${id} non dovrebbe avere il link al sito`);
     }
-    const mobile = await open("/", { width: 375 });
+    const mobile = await open("/progetti", { width: 375 });
     await mobile.click('#skills li[data-project="contacts-simone"] button');
     const m = await mobile.$$eval('#skills li[data-project="contacts-simone"] a', (as) => as.map((a) => a.textContent.trim()));
     assert(m.some((t) => t.startsWith("Apri il sito")), `mobile: ${m}`);
@@ -341,7 +347,7 @@ check("no-services-claim", async ({ open, assert }) => {
 
 check("forge-private", async ({ open, assert }) => {
     // Forge è in sviluppo e il suo repository resta privato: nessun link che porterebbe a un 404.
-    const page = await open("/");
+    const page = await open("/progetti");
     const html = await (await page.request.get(page.url())).text();
     assert(!html.includes("forge-wp-page-builder\""), "index.html linka il repository di Forge");
     await page.hover('#skills li[data-project="forge-wp-page-builder"] button');
@@ -349,7 +355,7 @@ check("forge-private", async ({ open, assert }) => {
     assert(!links.some((h) => h.includes("forge-wp-page-builder")), `anteprima Forge: ${links}`);
     const all = await page.$$eval("a", (as) => as.map((a) => a.href));
     assert(!all.some((h) => h.includes("github.com/simone-2006/forge")), "c'è ancora un link al repository di Forge");
-    const mobile = await open("/", { width: 375 });
+    const mobile = await open("/progetti", { width: 375 });
     await mobile.click('#skills li[data-project="forge-wp-page-builder"] button');
     const m = await mobile.$$eval('#skills li[data-project="forge-wp-page-builder"] a', (as) => as.map((a) => a.textContent.trim()));
     assert(!m.some((t) => t.startsWith("Apri su GitHub")), `mobile: ${m}`);
@@ -373,7 +379,7 @@ check("person-sameas", async ({ open, assert }) => {
 });
 
 check("cv-centered", async ({ open, assert }) => {
-    const page = await open("/", { width: 375 });
+    const page = await open("/contatti", { width: 375 });
     const img = page.locator('#contacts img[alt="Anteprima del mio curriculum"]');
     await img.scrollIntoViewIfNeeded();
     await page.waitForTimeout(1600); // fine dell'animazione d'ingresso
@@ -437,14 +443,72 @@ check("competenze-seo", async ({ assert }) => {
 });
 
 check("competenze-nav", async ({ open, assert }) => {
-    const home = await open("/");
-    assert(await home.$('#skills a[href="/competenze"]'), "manca il link alle competenze nella home");
-    const labels = await home.$$eval('nav[aria-label="Navigazione principale"] .lg\\:flex a', (els) => els.map((a) => a.textContent.trim()));
-    assert(JSON.stringify(labels) === JSON.stringify(["Chi sono", "Progetti", "Competenze", "Percorso", "Contatti"]), `menu: ${JSON.stringify(labels)}`);
+    const progetti = await open("/progetti");
+    assert(await progetti.$('#skills a[href="/competenze"]'), "manca il link alle competenze nei progetti");
     const page = await open("/competenze");
-    await page.click('nav[aria-label="Navigazione principale"] a[href="/#experience"]');
-    await page.waitForURL(/\/#experience$/);
-    assert(await page.$("#experience"), "dalla pagina competenze non torna al percorso");
+    await page.click('nav[aria-label="Navigazione principale"] a[href="/percorso"]');
+    await page.waitForURL(/\/percorso$/);
+    assert(await page.$("#experience"), "dalla pagina competenze non arriva al percorso");
+});
+
+check("pages", async ({ open, assert }) => {
+    // Ogni pagina ha il suo indirizzo, un solo h1, SEO e GEO propri e i collegamenti alle altre.
+    const all = [
+        ["/", "home", "about"],
+        ["/progetti", "progetti", "skills"],
+        ["/competenze", "competenze", "competenze"],
+        ["/percorso", "percorso", "experience"],
+        ["/contatti", "contatti", "contacts"],
+        ["/privacy", "privacy", "privacy"],
+        ["/accessibilita", "accessibilita", "accessibilita"],
+    ];
+    const titles = new Set();
+    const descriptions = new Set();
+    for (const [path, key, id] of all) {
+        const html = await (await fetch(BASE + path)).text();
+        assert(html.includes(`data-page="${key}"`), `${path}: HTML sbagliato`);
+        const title = html.match(/<title>([^<]*)/)?.[1] ?? "";
+        const desc = html.match(/name="description"\s+content="([^"]*)"/)?.[1] ?? "";
+        assert(title.includes("Simone Penza") && title.length <= 65, `${path}: title "${title}" (${title.length})`);
+        assert(desc.length >= 110 && desc.length <= 165, `${path}: description di ${desc.length} caratteri`);
+        titles.add(title);
+        descriptions.add(desc);
+        const canonical = html.match(/rel="canonical" href="([^"]*)"/)?.[1];
+        assert(canonical === `https://www.simonepenza.cloud${path}`, `${path}: canonical ${canonical}`);
+        for (const geo of ['name="geo.region" content="IT-MB"', 'name="geo.placename" content="Lissone"', 'name="ICBM"']) {
+            assert(html.includes(geo), `${path}: manca ${geo}`);
+        }
+        assert(!html.includes("page:head") && !html.includes("page:static"), `${path}: segnaposto non sostituiti`);
+        const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+        assert(ld["@graph"].some((n) => n["@type"] === "BreadcrumbList" || n["@type"] === "WebSite"), `${path}: JSON-LD senza breadcrumb`);
+        for (const link of ["/progetti", "/competenze", "/percorso", "/contatti"]) {
+            assert(html.includes(`href="${link}"`), `${path}: il testo statico non collega ${link}`);
+        }
+
+        const page = await open(path);
+        assert(page.errors.length === 0, `${path}: ${page.errors.join(" | ")}`);
+        assert(await page.$(`#${id}`), `${path}: #${id} mancante`);
+        const h1 = await page.$$eval("h1", (els) => els.length);
+        assert(h1 === 1, `${path}: ${h1} h1`);
+        const current = await page.$$eval('nav[aria-label="Navigazione principale"] .lg\\:flex a[aria-current="page"]', (as) => as.map((a) => a.getAttribute("href")));
+        const inMenu = !["privacy", "accessibilita"].includes(key);
+        assert(JSON.stringify(current) === JSON.stringify(inMenu ? [path] : []), `${path}: voce attiva ${current}`);
+        const footer = await page.$$eval("footer a", (as) => as.map((a) => a.getAttribute("href")));
+        for (const link of ["/", "/progetti", "/competenze", "/percorso", "/contatti", "/privacy", "/accessibilita"]) {
+            assert(footer.includes(link), `${path}: il footer non collega ${link}`);
+        }
+        if (inMenu && key !== "home") {
+            const pager = await page.$$eval("[data-page-nav] a", (as) => as.map((a) => a.getAttribute("href")));
+            assert(pager.length >= 1, `${path}: manca il link alla pagina successiva`);
+        }
+    }
+    assert(titles.size === all.length && descriptions.size === all.length, "title o description ripetuti");
+
+    const home = await open("/");
+    const explore = await home.$$eval("[data-explore]", (as) => as.map((a) => a.getAttribute("href")));
+    assert(JSON.stringify(explore) === JSON.stringify(["/progetti", "/competenze", "/percorso", "/contatti"]), `home: ${explore}`);
+    const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
+    for (const [path] of all) assert(sitemap.includes(`<loc>https://www.simonepenza.cloud${path}</loc>`), `sitemap senza ${path}`);
 });
 
 check("competenze-overflow", async ({ open, assert }) => {

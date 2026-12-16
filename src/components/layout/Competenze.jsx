@@ -67,7 +67,7 @@ function Area({ area }) {
 
 export default function Competenze() {
     return (
-        <motion.main
+        <motion.div
             id="competenze"
             className="page-section mx-auto max-w-5xl pt-14 pb-20 outline-none sm:pt-20"
             initial={{ opacity: 0, y: 12 }}
@@ -170,15 +170,15 @@ export default function Competenze() {
 
             <div className="mt-16 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a
-                    href="/#contacts"
+                    href="/contatti"
                     className="rounded bg-text px-5 py-2 text-sm font-semibold text-primary transition hover:opacity-80"
                 >
                     Contattami
                 </a>
-                <a href="/#skills" className="text-sm text-muted underline underline-offset-4 hover:text-text">
+                <a href="/progetti" className="text-sm text-muted underline underline-offset-4 hover:text-text">
                     Guarda i progetti
                 </a>
-                <a href="/#experience" className="text-sm text-muted underline underline-offset-4 hover:text-text">
+                <a href="/percorso" className="text-sm text-muted underline underline-offset-4 hover:text-text">
                     Il mio percorso
                 </a>
                 <a href={contact.cv} className="text-sm text-muted underline underline-offset-4 hover:text-text">
@@ -188,6 +188,6 @@ export default function Competenze() {
                     Ultimo aggiornamento: <time dateTime={profile.skillsUpdatedIso}>{profile.skillsUpdatedAt}</time>
                 </p>
             </div>
-        </motion.main>
+        </motion.div>
     );
 }
