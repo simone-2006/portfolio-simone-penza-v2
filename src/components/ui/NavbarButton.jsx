@@ -4,10 +4,14 @@ export default function NavbarButton({ active, href, onClick, children, classNam
   return (
     <a
       href={href}
-      onClick={(event) => {
-        event.preventDefault();
-        onClick?.();
-      }}
+      onClick={
+        onClick
+          ? (event) => {
+              event.preventDefault();
+              onClick();
+            }
+          : undefined
+      }
       aria-current={active ? "page" : undefined}
       className={cn(
         "font-sans text-sm font-medium border-b pb-0.5 transition-colors",

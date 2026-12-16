@@ -391,6 +391,47 @@ check("cv-centered", async ({ open, assert }) => {
     assert(heading, "titolo CV mancante");
 });
 
+check("competenze", async ({ open, assert }) => {
+    const page = await open("/competenze");
+    assert(page.errors.length === 0, `errori: ${page.errors.join(" | ")}`);
+    const h1 = await page.$eval("#competenze h1", (el) => el.textContent.trim());
+    assert(h1.startsWith("Cosa so fare"), `h1: ${h1}`);
+    const areas = await page.$$eval("#competenze section[id] h2", (els) => els.map((e) => e.textContent.trim()));
+    for (const want of ["Sviluppo web", "Database", "Microsoft 365", "Sistemi e reti", "Supporto IT", "WordPress"]) {
+        assert(areas.includes(want), `area mancante: ${want}`);
+    }
+    const rows = await page.$$eval("[data-skill]", (els) => els.map((el) => Boolean(el.querySelector("[data-skill-level]"))));
+    assert(rows.length > 20 && rows.every(Boolean), `righe senza livello (${rows.length})`);
+    const text = await page.$eval("#competenze", (el) => el.innerText);
+    assert(!/\b(Java|C\+\+)\b/.test(text), "compaiono linguaggi solo scolastici");
+    assert(!/%/.test(text), "compaiono percentuali");
+    const active = await page.$eval('nav[aria-label="Navigazione principale"] a[aria-current="page"]', (a) => a.textContent.trim());
+    assert(active === "Competenze", `voce attiva: ${active}`);
+    const canonical = await page.$eval('link[rel="canonical"]', (l) => l.href);
+    assert(canonical.endsWith("/competenze"), `canonical: ${canonical}`);
+});
+
+check("competenze-nav", async ({ open, assert }) => {
+    const home = await open("/");
+    assert(await home.$('#skills a[href="/competenze"]'), "manca il link alle competenze nella home");
+    const labels = await home.$$eval('nav[aria-label="Navigazione principale"] .lg\\:flex a', (els) => els.map((a) => a.textContent.trim()));
+    assert(JSON.stringify(labels) === JSON.stringify(["Chi sono", "Progetti", "Competenze", "Percorso", "Contatti"]), `menu: ${JSON.stringify(labels)}`);
+    const page = await open("/competenze");
+    await page.click('nav[aria-label="Navigazione principale"] a[href="/#experience"]');
+    await page.waitForURL(/\/#experience$/);
+    assert(await page.$("#experience"), "dalla pagina competenze non torna al percorso");
+});
+
+check("competenze-overflow", async ({ open, assert }) => {
+    for (const width of [360, 768, 1280]) {
+        for (const theme of ["light", "dark"]) {
+            const page = await open("/competenze", { width, theme });
+            const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+            assert(sw <= iw, `scroll orizzontale a ${width}px (${theme}): ${sw} > ${iw}`);
+        }
+    }
+});
+
 // ---------------------------------------------------------------- runner
 
 async function waitForServer() {

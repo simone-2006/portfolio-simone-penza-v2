@@ -37,6 +37,16 @@ export default function Skills() {
             </motion.h2>
 
             <ProjectIndex projects={projects} />
+
+            <p className="mt-10">
+                <a
+                    href="/competenze"
+                    data-competenze-link
+                    className="text-sm font-medium text-text underline decoration-accent-secondary underline-offset-4 transition-colors hover:decoration-text"
+                >
+                    Tutte le competenze, e dove le ho usate →
+                </a>
+            </p>
         </motion.section>
     );
 }

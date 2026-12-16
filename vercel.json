@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/competenze", "destination": "/competenze/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

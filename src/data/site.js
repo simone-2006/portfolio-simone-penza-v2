@@ -33,6 +33,7 @@ export const profile = {
     bio: "Lavoro su applicazioni web e CRM interni, database SQL, postazioni di lavoro, Microsoft 365, reti e manutenzione infrastruttura. Ho sede a Lissone; esperienza recente a Milano, Desio e Brugherio.",
     languages: ["Italiano", "Inglese"],
     updatedAt: "2026-12-09",
+    skillsUpdatedAt: "16 dicembre 2026",
 };
 
 /** Cosa sto facendo adesso: riga di stato sotto il nome. */
@@ -282,3 +283,133 @@ export const contact = {
         },
     },
 };
+
+/** Pagina /competenze: livelli a parole, niente barre né percentuali. */
+export const skillLevels = {
+    produzione: { label: "In produzione", hint: "L'ho usata al lavoro, in azienda." },
+    personale: { label: "Progetti personali", hint: "L'ho usata nei miei progetti, non ancora al lavoro." },
+    base: { label: "Base", hint: "La uso ogni tanto, per cose semplici." },
+};
+
+export const skillAreas = [
+    {
+        id: "sviluppo-web",
+        title: "Sviluppo web",
+        items: [
+            {
+                name: "PHP, JavaScript, HTML e CSS",
+                level: "produzione",
+                detail: "Ho progettato e scritto da zero il CRM interno di Greenchemicals, frontend e backend.",
+            },
+            { name: "TypeScript, React, Next.js e Vite", level: "produzione" },
+            { name: "Node.js ed Express", level: "produzione" },
+            { name: "Tailwind CSS", level: "produzione" },
+            { name: "PWA", level: "produzione", detail: "Applicazioni installabili, come Family Plan." },
+            { name: "Integrazione di API esterne", level: "produzione" },
+            {
+                name: "Deploy",
+                level: "produzione",
+                detail: "Vercel, server aziendale e VPS, hosting condiviso.",
+            },
+            { name: "Docker", level: "produzione", detail: "In sviluppo e in produzione." },
+            { name: "Git e GitHub", level: "base" },
+        ],
+    },
+    {
+        id: "database",
+        title: "Database",
+        items: [
+            {
+                name: "SQL Server",
+                level: "produzione",
+                detail: "Progetto le tabelle, gestisco backup e manutenzione e integro i dati con il gestionale aziendale (Greenchemicals).",
+            },
+            { name: "MySQL", level: "produzione", detail: "Voome e siti WordPress." },
+            { name: "PostgreSQL e Supabase", level: "personale", detail: "Nexo ERP e Flowmoney." },
+            { name: "SSMS, DBeaver, phpMyAdmin, Supabase", level: "produzione", detail: "Gli strumenti che uso ogni giorno." },
+        ],
+    },
+    {
+        id: "microsoft-365",
+        title: "Microsoft 365",
+        items: [
+            {
+                name: "Utenti e licenze",
+                level: "produzione",
+                detail: "Creo gli account, assegno le licenze, gestisco password e accessi.",
+            },
+            {
+                name: "Exchange Online",
+                level: "produzione",
+                detail: "Caselle, alias e caselle condivise.",
+            },
+            { name: "Teams, SharePoint e OneDrive", level: "produzione", detail: "Siti, permessi e sincronizzazione." },
+            { name: "Entra ID, Intune e MFA", level: "produzione", detail: "Sicurezza degli accessi e gestione dei dispositivi." },
+        ],
+    },
+    {
+        id: "sistemi-reti",
+        title: "Sistemi e reti",
+        items: [
+            { name: "Windows 10 e 11", level: "produzione", detail: "Installazione, configurazione e diagnosi." },
+            { name: "Reti", level: "produzione", detail: "Router, firewall e cablaggio." },
+            { name: "VPN", level: "produzione", detail: "WireGuard e OpenVPN." },
+            { name: "Virtualizzazione", level: "produzione", detail: "Hyper-V e VMware." },
+            { name: "NAS e stampanti di rete", level: "produzione", detail: "Synology e QNAP." },
+            { name: "Linux", level: "base", detail: "Soprattutto con Docker." },
+            { name: "Monitoraggio di rete", level: "personale", detail: "NMS26: ping, latenza e storico up/down della LAN." },
+        ],
+    },
+    {
+        id: "supporto-it",
+        title: "Supporto IT",
+        items: [
+            { name: "Diagnosi di problemi hardware e software", level: "produzione" },
+            { name: "Assistenza da remoto e gestione dei ticket", level: "produzione" },
+            { name: "Preparazione di più postazioni in serie", level: "produzione" },
+            { name: "Antivirus ed EDR aziendali", level: "produzione" },
+        ],
+    },
+    {
+        id: "wordpress",
+        title: "WordPress",
+        items: [
+            {
+                name: "Installazione, aggiornamenti e manutenzione",
+                level: "produzione",
+                detail: "Backup, plugin e servizi di hosting.",
+            },
+            { name: "Sicurezza e migrazioni tra hosting", level: "produzione" },
+            { name: "Temi e plugin scritti in PHP, page builder", level: "produzione" },
+            {
+                name: "Forge",
+                level: "personale",
+                detail: "Sto costruendo un page builder a blocchi per WordPress, con PHP, React e TypeScript.",
+            },
+        ],
+    },
+    {
+        id: "ai",
+        title: "Intelligenza artificiale",
+        items: [
+            {
+                name: "Strumenti di AI nel lavoro",
+                level: "produzione",
+                detail: "Claude, ChatGPT, Cursor, GitHub Copilot e Gemini: li uso ogni giorno per sviluppare e risolvere problemi.",
+            },
+            { name: "Modelli in locale con Ollama", level: "personale" },
+        ],
+    },
+];
+
+export const skillTools = ["VS Code", "Figma", "Docker Desktop"];
+
+export const skillLanguages = [
+    { name: "Italiano", level: "madrelingua" },
+    { name: "Inglese", level: "B2" },
+];
+
+export const workStyle = [
+    { title: "Spiego le cose a chi non è tecnico", text: "Senza gergo, con parole semplici." },
+    { title: "Lavoro in autonomia", text: "Porto a termine i progetti da solo, dall'analisi al deploy." },
+];
