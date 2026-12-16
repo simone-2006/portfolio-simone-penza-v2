@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-page="home">
 
 <head>
   <meta charset="UTF-8" />
@@ -23,7 +23,7 @@
   <meta name="geo.position" content="45.6124;9.2430" />
   <meta name="ICBM" content="45.6124, 9.2430" />
   <meta name="language" content="Italian" />
-  <meta name="revised" content="2026-12-09" />
+  <meta name="revised" content="2026-12-16" />
 
   <!-- Open Graph: anteprima brand 1200x630 -->
   <meta property="og:type" content="website" />
@@ -69,7 +69,7 @@
         "name": "Simone Penza",
         "description": "Sono un tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di applicazioni web e database SQL.",
         "inLanguage": "it-IT",
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-16",
         "image": { "@id": "https://www.simonepenza.cloud/#primaryimage" },
         "publisher": { "@id": "https://www.simonepenza.cloud/#person" }
       },
@@ -84,7 +84,7 @@
         "image": { "@id": "https://www.simonepenza.cloud/#primaryimage" },
         "description": "Sono Simone Penza, tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di applicazioni web e database SQL.",
         "inLanguage": "it-IT",
-        "dateModified": "2026-12-09"
+        "dateModified": "2026-12-16"
       },
       {
         "@type": "ImageObject",
@@ -209,7 +209,7 @@
             "name": "Come contattarmi?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Via email a simone.penza06@gmail.com, telefono +39 370 136 4070, LinkedIn o GitHub: trovi tutto nella sezione Contatti del sito."
+              "text": "Via email a simone.penza06@gmail.com, telefono +39 370 136 4070, LinkedIn o GitHub: trovi tutto nella pagina Contatti del sito."
             }
           }
         ]
@@ -219,13 +219,12 @@
   </script>
 
   <script>
-    const navigation = performance.getEntriesByType("navigation")[0];
-    if (navigation && navigation.type === "reload") {
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      if (location.hash !== "#privacy" && location.hash !== "#accessibilita") {
-        history.replaceState(null, "", location.pathname + location.search + "#about");
-      }
-    }
+    // Vecchi link del sito a pagina unica (es. /#contacts): vanno subito alla pagina nuova.
+    (function () {
+      var map = { skills: "/progetti", experience: "/percorso", contacts: "/contatti", privacy: "/privacy", accessibilita: "/accessibilita" };
+      var target = map[location.hash.slice(1)];
+      if (target) location.replace(target);
+    })();
   </script>
 </head>
 
@@ -245,7 +244,7 @@
           Desio (Greenchemicals SRL) e Brugherio (Voome SRL). Formazione: diploma in informatica all'ITIS
           Pino Hensemberger di Monza.
         </p>
-        <p>Ultimo aggiornamento: 2026-12-09</p>
+        <p>Ultimo aggiornamento: 2026-12-16</p>
         <section aria-labelledby="static-faq">
           <h2 id="static-faq">Domande frequenti</h2>
           <h3>Chi sono?</h3>
@@ -264,18 +263,18 @@
           </p>
           <h3>Come contattarmi?</h3>
           <p>
-            Via email a simone.penza06@gmail.com, telefono +39 370 136 4070, LinkedIn o GitHub: trovi tutto nella sezione Contatti del sito.
+            Via email a simone.penza06@gmail.com, telefono +39 370 136 4070, LinkedIn o GitHub: trovi tutto nella pagina Contatti del sito.
           </p>
         </section>
-        <nav aria-label="Sezioni del sito">
+        <nav aria-label="Pagine del sito">
           <ul>
-            <li><a href="#about">Chi sono</a></li>
-            <li><a href="#skills">Progetti</a></li>
+            <li><a href="/">Chi sono</a></li>
+            <li><a href="/progetti">Progetti</a></li>
             <li><a href="/competenze">Competenze</a></li>
-            <li><a href="#experience">Percorso</a></li>
-            <li><a href="#contacts">Contatti e CV</a></li>
-            <li><a href="#privacy">Privacy e cookie</a></li>
-            <li><a href="#accessibilita">Accessibilità</a></li>
+            <li><a href="/percorso">Percorso</a></li>
+            <li><a href="/contatti">Contatti e CV</a></li>
+            <li><a href="/privacy">Privacy e cookie</a></li>
+            <li><a href="/accessibilita">Accessibilità</a></li>
             <li><a href="/llms.txt">llms.txt</a></li>
             <li><a href="/index.md">Versione Markdown</a></li>
           </ul>
@@ -283,7 +282,7 @@
       </article>
     </main>
   </div>
-  <script type="module" src="/src/main.jsx"></script>
+  <script type="module" src="/src/page.jsx"></script>
 </body>
 
 </html>

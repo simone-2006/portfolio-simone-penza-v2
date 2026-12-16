@@ -25,7 +25,7 @@ export default function Skills() {
         >
             <SkillMarquee />
 
-            <motion.h2
+            <motion.h1
                 id="skills-heading"
                 className="mb-8 font-serif text-3xl font-semibold text-text sm:mb-10 sm:text-4xl"
                 initial={{ opacity: 0, y: 12 }}
@@ -34,7 +34,7 @@ export default function Skills() {
                 transition={{ duration: 0.6, ease: "easeOut" }}
             >
                 Indice dei progetti
-            </motion.h2>
+            </motion.h1>
 
             <ProjectIndex projects={projects} />
 

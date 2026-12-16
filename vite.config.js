@@ -3,12 +3,12 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { renderJsonLd, renderMarkdown, renderStatic } from './scripts/competenze-seo.mjs'
+import { pageKeys, renderHead, renderMarkdown, renderStatic } from './scripts/pages-seo.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // Pagine vere servite senza barra finale (/competenze), come fa la rewrite in vercel.json.
-const cleanPages = ['/competenze']
+const cleanPages = pageKeys.map((key) => `/${key}`)
 const cleanUrls = () => {
   const rewrite = (req, _res, next) => {
     const [pathname, query = ''] = req.url.split('?')
@@ -26,14 +26,13 @@ const cleanUrls = () => {
   }
 }
 
-// /competenze: testo statico, JSON-LD e /competenze.md generati dai dati del sito.
-const competenzeSeo = () => ({
-  name: 'competenze-seo',
+// Pagine interne: <head>, JSON-LD e testo statico generati dai dati del sito; /competenze.md in più.
+const pagesSeo = () => ({
+  name: 'pages-seo',
   transformIndexHtml(html) {
-    if (!html.includes('<!-- competenze:static -->')) return html
-    return html
-      .replace('<!-- competenze:static -->', renderStatic())
-      .replace('<!-- competenze:jsonld -->', renderJsonLd())
+    const key = html.match(/<html[^>]*data-page="([^"]+)"/)?.[1]
+    if (!key || !html.includes('<!-- page:head -->')) return html
+    return html.replace('<!-- page:head -->', renderHead(key)).replace('<!-- page:static -->', renderStatic(key))
   },
   configureServer(server) {
     server.middlewares.use('/competenze.md', (_req, res) => {
@@ -48,12 +47,12 @@ const competenzeSeo = () => ({
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [cleanUrls(), competenzeSeo(), react(), tailwindcss()],
+  plugins: [cleanUrls(), pagesSeo(), react(), tailwindcss()],
   build: {
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
-        competenze: path.resolve(__dirname, 'competenze/index.html'),
+        ...Object.fromEntries(pageKeys.map((key) => [key, path.resolve(__dirname, `${key}/index.html`)])),
       },
     },
   },

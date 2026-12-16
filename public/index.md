@@ -4,7 +4,7 @@
 
 **Risposta breve:** Sono un tecnico IT e sviluppatore web con sede a Lissone (Monza e Brianza, Italia). Mi occupo di applicazioni web e database SQL.
 
-Ultimo aggiornamento: 2026-12-09
+Ultimo aggiornamento: 2026-12-16
 
 ## Cosa faccio
 
@@ -69,7 +69,12 @@ Pagina completa: https://www.simonepenza.cloud/competenze (in markdown: https://
 - LinkedIn: https://www.linkedin.com/in/simonepenza/
 - GitHub: https://github.com/simone-2006
 - CV: https://www.simonepenza.cloud/CV_penza_simone.pdf
-- Privacy: https://www.simonepenza.cloud/#privacy
+- Progetti: https://www.simonepenza.cloud/progetti
+- Competenze: https://www.simonepenza.cloud/competenze
+- Percorso: https://www.simonepenza.cloud/percorso
+- Contatti: https://www.simonepenza.cloud/contatti
+- Privacy: https://www.simonepenza.cloud/privacy
+- Accessibilità: https://www.simonepenza.cloud/accessibilita
 
 ## Domande frequenti
 

@@ -26,7 +26,7 @@ function itemText(item) {
     return `${item.name} (${label(item.level)})${item.detail ? `: ${item.detail}` : ""}`;
 }
 
-export function renderStatic() {
+export function renderStatic(nav = "") {
     const areas = skillAreas
         .map(
             (area) => `        <section>
@@ -63,10 +63,7 @@ ${workStyle.map((w) => `            <li>${esc(`${w.title}. ${w.text}`)}</li>`).j
           </ul>
         </section>
         <p>Ultimo aggiornamento: ${esc(profile.skillsUpdatedAt)}</p>
-        <nav aria-label="Altre pagine">
-          <a href="/">Portfolio</a> · <a href="/#skills">Progetti</a> · <a href="/#experience">Percorso</a> ·
-          <a href="/#contacts">Contatti e CV</a> · <a href="/competenze.md">Versione Markdown</a>
-        </nav>
+        ${nav}
       </article>
     </main>`;
 }
@@ -185,6 +182,6 @@ export function renderMarkdown() {
     lines.push("## Strumenti", "", ...skillTools.map((t) => `- ${t.group}: ${t.items.join(", ")}`), "");
     lines.push("## Lingue", "", ...skillLanguages.map((l) => `- ${l.name}: ${l.level}`), "");
     lines.push("## Come lavoro", "", ...workStyle.map((w) => `- **${w.title}.** ${w.text}`), "");
-    lines.push("## Contatti", "", `- Portfolio: ${home}`, `- Contatti e CV: ${home}#contacts`, "");
+    lines.push("## Contatti", "", `- Portfolio: ${home}`, `- Contatti e CV: ${siteMeta.url}/contatti`, `- Progetti: ${siteMeta.url}/progetti`, `- Percorso: ${siteMeta.url}/percorso`, "");
     return lines.join("\n");
 }

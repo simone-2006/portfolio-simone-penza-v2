@@ -48,11 +48,20 @@ Vite stampa l’indirizzo locale, di solito `http://localhost:5173`.
 ## Struttura
 
 ```text
-cv/             nuovo CV nello stile del sito (sorgente e PDF), non ancora pubblicato
-public/          immagini, CV e favicon
+index.html       home (/), head scritto a mano
+progetti/ competenze/ percorso/ contatti/ privacy/ accessibilita/
+                 una cartella per pagina; head, JSON-LD e testo statico generati
+cv/              nuovo CV nello stile del sito (sorgente e PDF), non ancora pubblicato
+public/          immagini, CV, favicon, sitemap, llms.txt, index.md
+scripts/         generatore SEO/GEO delle pagine, controlli Playwright, CV
 src/
-  data/site.js   contenuti del sito
-  components/    sezioni e componenti
+  page.jsx       entry di tutte le pagine (sceglie il contenuto da data-page)
+  data/site.js   contenuti del sito e elenco delle pagine
+  components/    pagine e componenti
   hooks/         tema chiaro/scuro
-  context/       dati condivisi tra le sezioni
+  context/       dati condivisi tra i componenti
 ```
+
+Ogni pagina ha il suo indirizzo. Per aggiungerne una: voce in `pages` (o `legalPages`) in `src/data/site.js`,
+cartella con `index.html` come le altre, contenuto in `src/page.jsx`, testi SEO in `scripts/pages-seo.mjs`,
+rewrite in `vercel.json` e riga in `public/sitemap.xml`. I vecchi link con `#` (es. `/#contacts`) portano alla pagina nuova.

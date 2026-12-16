@@ -15,12 +15,63 @@ export const siteMeta = {
     },
 };
 
+/**
+ * Pagine del sito, ognuna con il suo indirizzo. `id` è l'id della sezione principale
+ * della pagina; `page` è la chiave usata dall'HTML (data-page) e dal generatore SEO.
+ */
 export const pages = [
-    { id: "about", title: "Chi sono" },
-    { id: "skills", title: "Progetti" },
-    { id: "experience", title: "Percorso" },
-    { id: "contacts", title: "Contatti" },
+    {
+        id: "about",
+        page: "home",
+        title: "Chi sono",
+        href: "/",
+        description: "Chi sono, dove lavoro e cosa faccio.",
+    },
+    {
+        id: "skills",
+        page: "progetti",
+        title: "Progetti",
+        href: "/progetti",
+        description: "Indice dei miei progetti, con demo e codice su GitHub.",
+    },
+    {
+        id: "competenze",
+        page: "competenze",
+        title: "Competenze",
+        href: "/competenze",
+        description: "Cosa so fare per area, con il livello e dove l’ho usato.",
+    },
+    {
+        id: "experience",
+        page: "percorso",
+        title: "Percorso",
+        href: "/percorso",
+        description: "Esperienze di lavoro e formazione.",
+    },
+    {
+        id: "contacts",
+        page: "contatti",
+        title: "Contatti",
+        href: "/contatti",
+        description: "Email, telefono, profili e CV da scaricare.",
+    },
 ];
+
+export const legalPages = [
+    { id: "privacy", page: "privacy", title: "Privacy e cookie", href: "/privacy" },
+    { id: "accessibilita", page: "accessibilita", title: "Accessibilità", href: "/accessibilita" },
+];
+
+/** Vecchi indirizzi con # (sito a pagina unica) verso le pagine nuove. */
+export const legacyHashes = {
+    about: "/",
+    skills: "/progetti",
+    experience: "/percorso",
+    contacts: "/contatti",
+    faq: "/",
+    privacy: "/privacy",
+    accessibilita: "/accessibilita",
+};
 
 export const profile = {
     firstName: "Simone",
@@ -32,7 +83,7 @@ export const profile = {
         "Sono un tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di applicazioni web e database SQL.",
     bio: "Lavoro su applicazioni web e CRM interni, database SQL, postazioni di lavoro, Microsoft 365, reti e manutenzione infrastruttura. Ho sede a Lissone; esperienza recente a Milano, Desio e Brugherio.",
     languages: ["Italiano", "Inglese"],
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-16",
     skillsUpdatedAt: "16 dicembre 2026",
     skillsUpdatedIso: "2026-12-16",
 };

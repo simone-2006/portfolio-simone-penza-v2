@@ -1,33 +1,40 @@
-export default function Footer({ onPrivacyClick, onAccessibilityClick, hrefPrefix = "" }) {
+import { legalPages, pages } from "../../data/site";
+
+const linkClass = "transition-colors hover:text-text";
+
+export default function Footer({ currentPage }) {
   return (
-    <footer className="page-gutter flex w-full flex-col items-center gap-3 border-t border-accent bg-primary pt-9 pb-[max(2rem,env(safe-area-inset-bottom))] text-center text-xs text-muted sm:flex-row sm:justify-between sm:text-left">
+    <footer className="page-gutter flex w-full flex-col items-center gap-4 border-t border-accent bg-primary pt-9 pb-[max(2rem,env(safe-area-inset-bottom))] text-center text-xs text-muted lg:flex-row lg:justify-between lg:text-left">
       <p>© {new Date().getFullYear()} Simone Penza</p>
+      <nav aria-label="Pagine del sito" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        {pages.map((item) => (
+          <a
+            key={item.page}
+            href={item.href}
+            aria-current={currentPage === item.page ? "page" : undefined}
+            className={linkClass}
+          >
+            {item.title}
+          </a>
+        ))}
+      </nav>
       <nav aria-label="Legale" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-        <a
-          href={`${hrefPrefix}#privacy`}
-          onClick={(event) => {
-            if (!onPrivacyClick) return;
-            event.preventDefault();
-            onPrivacyClick();
-          }}
-          className="transition-colors hover:text-text"
-        >
-          Privacy e cookie
-        </a>
-        <span aria-hidden="true" className="text-border-color">
-          ·
-        </span>
-        <a
-          href={`${hrefPrefix}#accessibilita`}
-          onClick={(event) => {
-            if (!onAccessibilityClick) return;
-            event.preventDefault();
-            onAccessibilityClick();
-          }}
-          className="transition-colors hover:text-text"
-        >
-          Accessibilità
-        </a>
+        {legalPages.map((item, i) => (
+          <span key={item.page} className="contents">
+            {i > 0 ? (
+              <span aria-hidden="true" className="text-border-color">
+                ·
+              </span>
+            ) : null}
+            <a
+              href={item.href}
+              aria-current={currentPage === item.page ? "page" : undefined}
+              className={linkClass}
+            >
+              {item.title}
+            </a>
+          </span>
+        ))}
       </nav>
     </footer>
   );
