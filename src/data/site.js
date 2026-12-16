@@ -34,6 +34,7 @@ export const profile = {
     languages: ["Italiano", "Inglese"],
     updatedAt: "2026-12-09",
     skillsUpdatedAt: "16 dicembre 2026",
+    skillsUpdatedIso: "2026-12-16",
 };
 
 /** Cosa sto facendo adesso: riga di stato sotto il nome. */
@@ -291,6 +292,10 @@ export const skillLevels = {
     base: { label: "Base", hint: "La uso ogni tanto, per cose semplici." },
 };
 
+/** Prima frase della pagina /competenze (answer-first, con nome e luogo). */
+export const skillsIntro =
+    "Sono Simone Penza, tecnico IT e sviluppatore web a Lissone (MB). Lavoro su due fronti: sviluppo applicazioni web e gestisco sistemi IT aziendali. Per ogni competenza indico il livello e dove l’ho usata.";
+
 export const skillAreas = [
     {
         id: "sviluppo-web",
@@ -338,9 +343,9 @@ export const skillAreas = [
                 detail: "Creo gli account, assegno le licenze, gestisco password e accessi.",
             },
             {
-                name: "Exchange Online",
+                name: "Posta elettronica ed Exchange Online",
                 level: "produzione",
-                detail: "Caselle, alias e caselle condivise.",
+                detail: "Creo caselle, alias e caselle condivise; configuro la posta in Outlook su PC e telefono e risolvo i problemi di invio e ricezione.",
             },
             { name: "Teams, SharePoint e OneDrive", level: "produzione", detail: "Siti, permessi e sincronizzazione." },
             { name: "Entra ID, Intune e MFA", level: "produzione", detail: "Sicurezza degli accessi e gestione dei dispositivi." },
@@ -350,11 +355,21 @@ export const skillAreas = [
         id: "sistemi-reti",
         title: "Sistemi e reti",
         items: [
-            { name: "Windows 10 e 11", level: "produzione", detail: "Installazione, configurazione e diagnosi." },
+            {
+                name: "Installazione di Windows 10 e 11",
+                level: "produzione",
+                detail: "Installo e preparo i PC da zero: sistema, driver, programmi, account e posta.",
+            },
+            { name: "Configurazione e diagnosi di Windows", level: "produzione", detail: "Aggiornamenti, permessi, prestazioni e problemi software." },
             { name: "Reti", level: "produzione", detail: "Router, firewall e cablaggio." },
             { name: "VPN", level: "produzione", detail: "WireGuard e OpenVPN." },
             { name: "Virtualizzazione", level: "produzione", detail: "Hyper-V e VMware." },
-            { name: "NAS e stampanti di rete", level: "produzione", detail: "Synology e QNAP." },
+            {
+                name: "Stampanti e multifunzione di rete",
+                level: "produzione",
+                detail: "Installo e configuro stampanti in rete, driver e scansione verso cartella o email.",
+            },
+            { name: "NAS", level: "produzione", detail: "Synology e QNAP: cartelle condivise, permessi e backup." },
             { name: "Linux", level: "base", detail: "Soprattutto con Docker." },
             { name: "Monitoraggio di rete", level: "personale", detail: "NMS26: ping, latenza e storico up/down della LAN." },
         ],
@@ -401,10 +416,15 @@ export const skillAreas = [
     },
 ];
 
-export const skillTools = ["VS Code", "Figma", "Docker Desktop"];
+export const skillTools = [
+    { group: "Sviluppo", items: ["VS Code", "Cursor", "Git e GitHub", "Docker Desktop"] },
+    { group: "Database e server", items: ["SSMS", "DBeaver", "phpMyAdmin", "cPanel", "Terminale e PowerShell", "FileZilla (FTP)"] },
+    { group: "Ufficio", items: ["Microsoft Office", "Google Workspace"] },
+    { group: "Grafica", items: ["Canva"] },
+];
 
 export const skillLanguages = [
-    { name: "Italiano", level: "madrelingua" },
+    { name: "Italiano", level: "Madrelingua" },
     { name: "Inglese", level: "B2" },
 ];
 

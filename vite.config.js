@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { renderJsonLd, renderMarkdown, renderStatic } from './scripts/competenze-seo.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -25,9 +26,29 @@ const cleanUrls = () => {
   }
 }
 
+// /competenze: testo statico, JSON-LD e /competenze.md generati dai dati del sito.
+const competenzeSeo = () => ({
+  name: 'competenze-seo',
+  transformIndexHtml(html) {
+    if (!html.includes('<!-- competenze:static -->')) return html
+    return html
+      .replace('<!-- competenze:static -->', renderStatic())
+      .replace('<!-- competenze:jsonld -->', renderJsonLd())
+  },
+  configureServer(server) {
+    server.middlewares.use('/competenze.md', (_req, res) => {
+      res.setHeader('Content-Type', 'text/markdown; charset=utf-8')
+      res.end(renderMarkdown())
+    })
+  },
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'competenze.md', source: renderMarkdown() })
+  },
+})
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [cleanUrls(), react(), tailwindcss()],
+  plugins: [cleanUrls(), competenzeSeo(), react(), tailwindcss()],
   build: {
     rollupOptions: {
       input: {

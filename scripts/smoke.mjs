@@ -395,7 +395,9 @@ check("competenze", async ({ open, assert }) => {
     const page = await open("/competenze");
     assert(page.errors.length === 0, `errori: ${page.errors.join(" | ")}`);
     const h1 = await page.$eval("#competenze h1", (el) => el.textContent.trim());
-    assert(h1.startsWith("Cosa so fare"), `h1: ${h1}`);
+    assert(h1 === "Le mie competenze", `h1: ${h1}`);
+    const intro = await page.$eval("#competenze h1 + p", (el) => el.textContent);
+    assert(intro.startsWith("Sono Simone Penza, tecnico IT e sviluppatore web a Lissone (MB)"), `intro: ${intro}`);
     const areas = await page.$$eval("#competenze section[id] h2", (els) => els.map((e) => e.textContent.trim()));
     for (const want of ["Sviluppo web", "Database", "Microsoft 365", "Sistemi e reti", "Supporto IT", "WordPress"]) {
         assert(areas.includes(want), `area mancante: ${want}`);
@@ -409,6 +411,29 @@ check("competenze", async ({ open, assert }) => {
     assert(active === "Competenze", `voce attiva: ${active}`);
     const canonical = await page.$eval('link[rel="canonical"]', (l) => l.href);
     assert(canonical.endsWith("/competenze"), `canonical: ${canonical}`);
+});
+
+check("competenze-seo", async ({ assert }) => {
+    // HTML servito prima di JavaScript: quello che leggono crawler e LLM
+    const html = await (await fetch(`${BASE}/competenze`)).text();
+    const title = html.match(/<title>([^<]*)/)?.[1] ?? "";
+    assert(title.includes("Simone Penza") && title.length <= 60, `title: ${title} (${title.length})`);
+    const desc = html.match(/name="description"\s+content="([^"]*)"/)?.[1] ?? "";
+    assert(desc.length >= 120 && desc.length <= 160 && desc.includes("Lissone"), `description (${desc.length})`);
+    for (const geo of ['name="geo.region" content="IT-MB"', 'name="geo.placename" content="Lissone"', 'rel="canonical" href="https://www.simonepenza.cloud/competenze"']) {
+        assert(html.includes(geo), `manca ${geo}`);
+    }
+    assert(!html.includes("competenze:static") && !html.includes("competenze:jsonld"), "segnaposto non sostituiti");
+    assert(/<h1>Competenze di Simone Penza<\/h1>/.test(html), "h1 statico mancante");
+    assert(["SQL Server", "Exchange Online", "Stampanti", "Installazione di Windows"].every((w) => html.includes(w)), "testo statico incompleto");
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const types = ld["@graph"].map((n) => n["@type"]);
+    for (const t of ["ProfilePage", "BreadcrumbList", "ItemList", "Person"]) assert(types.includes(t), `JSON-LD senza ${t}`);
+    const person = ld["@graph"].find((n) => n["@type"] === "Person");
+    assert(person.knowsAbout.includes("SQL Server") && !person.knowsAbout.includes("PWA"), "knowsAbout errato");
+    assert(person.address.addressLocality === "Lissone", "indirizzo mancante");
+    const md = await fetch(`${BASE}/competenze.md`);
+    assert(md.ok && (await md.text()).startsWith("# Competenze di Simone Penza"), "competenze.md mancante");
 });
 
 check("competenze-nav", async ({ open, assert }) => {

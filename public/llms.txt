@@ -14,6 +14,7 @@ Lavoro come tecnico informatico e siti web presso Infopad S.r.l. (Milano). Esper
 - [Chi sono](https://www.simonepenza.cloud/#about): presentazione e sede a Lissone (MB)
 - [Progetti](https://www.simonepenza.cloud/#skills): indice dei progetti personali
 - [Competenze](https://www.simonepenza.cloud/competenze): competenze per area, con il livello e dove le ho usate
+- [Competenze in Markdown](https://www.simonepenza.cloud/competenze.md): la stessa pagina in markdown
 - [Percorso](https://www.simonepenza.cloud/#experience): lavoro e formazione
 - [Contatti e CV](https://www.simonepenza.cloud/#contacts): email, telefono e curriculum PDF
 

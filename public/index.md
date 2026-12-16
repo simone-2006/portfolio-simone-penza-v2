@@ -38,15 +38,16 @@ Diploma in informatica: programmazione (Java, C++, PHP, JavaScript), database SQ
 
 ## Competenze
 
-Pagina completa: https://www.simonepenza.cloud/competenze
+Pagina completa: https://www.simonepenza.cloud/competenze (in markdown: https://www.simonepenza.cloud/competenze.md)
 
 - Sviluppo web (al lavoro): PHP, JavaScript, TypeScript, HTML e CSS, React, Next.js, Vite, Node.js, Express, Tailwind CSS, Docker; deploy su Vercel, server aziendale e VPS, hosting condiviso. Ho progettato e scritto da zero il CRM interno di Greenchemicals.
 - Database: SQL Server (progettazione tabelle, backup e manutenzione, integrazione con il gestionale) e MySQL al lavoro; PostgreSQL e Supabase nei progetti personali.
-- Microsoft 365: utenti e licenze, Exchange Online, Teams, SharePoint, OneDrive, Entra ID, Intune e MFA.
-- Sistemi e reti: Windows 10 e 11, router, firewall e cablaggio, VPN (WireGuard, OpenVPN), Hyper-V e VMware, NAS Synology e QNAP, stampanti di rete; Linux di base.
+- Microsoft 365: utenti e licenze, posta elettronica ed Exchange Online (caselle, alias, caselle condivise, Outlook su PC e telefono), Teams, SharePoint, OneDrive, Entra ID, Intune e MFA.
+- Sistemi e reti: installazione e configurazione di Windows 10 e 11, stampanti e multifunzione di rete (driver, scansione verso cartella o email), router, firewall e cablaggio, VPN (WireGuard, OpenVPN), Hyper-V e VMware, NAS Synology e QNAP; Linux di base.
 - Supporto IT: diagnosi hardware e software, assistenza da remoto, ticket, preparazione di postazioni in serie, antivirus ed EDR aziendali.
 - WordPress: installazione, manutenzione, sicurezza, migrazioni, temi e plugin in PHP, page builder.
 - AI: Claude, ChatGPT, Cursor, GitHub Copilot e Gemini nel lavoro; modelli locali con Ollama.
+- Strumenti: VS Code, Cursor, Git e GitHub, Docker Desktop, SSMS, DBeaver, phpMyAdmin, cPanel, Terminale e PowerShell, FileZilla, Microsoft Office, Google Workspace, Canva.
 - Lingue: italiano (madrelingua), inglese (B2).
 
 ## Progetti personali

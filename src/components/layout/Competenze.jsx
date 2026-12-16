@@ -1,10 +1,12 @@
 import { motion } from "motion/react";
 import {
+    contact,
     profile,
     skillAreas,
     skillLanguages,
     skillLevels,
     skillTools,
+    skillsIntro,
     workStyle,
 } from "../../data/site";
 import { cn } from "../../lib/utils";
@@ -73,14 +75,13 @@ export default function Competenze() {
             transition={{ duration: 0.45, ease: "easeOut" }}
             tabIndex={-1}
         >
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Competenze</p>
-            <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight text-text sm:text-5xl">
-                Cosa so fare, e dove l’ho fatto
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-text-secondary">
-                Lavoro su due fronti: sviluppo applicazioni web e gestisco sistemi IT aziendali.
-                Per ogni competenza indico dove l’ho usata.
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                {profile.firstName} {profile.lastName} · {profile.role}
             </p>
+            <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight text-text sm:text-5xl">
+                Le mie competenze
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-text-secondary">{skillsIntro}</p>
 
             <div
                 aria-label="Legenda dei livelli"
@@ -116,23 +117,36 @@ export default function Competenze() {
                 ))}
 
                 <section
-                    aria-labelledby="competenze-altro"
+                    aria-labelledby="competenze-strumenti"
                     className="grid gap-4 border-t border-border-color pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-12"
                 >
-                    <h2 id="competenze-altro" className="font-serif text-2xl font-semibold leading-snug text-text">
-                        Strumenti e lingue
+                    <h2 id="competenze-strumenti" className="font-serif text-2xl font-semibold leading-snug text-text">
+                        Strumenti
                     </h2>
                     <dl className="grid gap-6 sm:grid-cols-2">
-                        <div className="space-y-2">
-                            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Strumenti</dt>
-                            <dd className="text-sm text-text">{skillTools.join(" · ")}</dd>
-                        </div>
-                        <div className="space-y-2">
-                            <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Lingue</dt>
-                            <dd className="text-sm text-text">
-                                {skillLanguages.map((l) => `${l.name} (${l.level})`).join(" · ")}
-                            </dd>
-                        </div>
+                        {skillTools.map((tools) => (
+                            <div key={tools.group} data-tool-group className="space-y-2">
+                                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{tools.group}</dt>
+                                <dd className="text-sm leading-relaxed text-text">{tools.items.join(" · ")}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </section>
+
+                <section
+                    aria-labelledby="competenze-lingue"
+                    className="grid gap-4 border-t border-border-color pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-12"
+                >
+                    <h2 id="competenze-lingue" className="font-serif text-2xl font-semibold leading-snug text-text">
+                        Lingue
+                    </h2>
+                    <dl className="grid gap-6 sm:grid-cols-2">
+                        {skillLanguages.map((l) => (
+                            <div key={l.name} className="space-y-2">
+                                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{l.name}</dt>
+                                <dd className="text-sm text-text">{l.level}</dd>
+                            </div>
+                        ))}
                     </dl>
                 </section>
 
@@ -164,7 +178,15 @@ export default function Competenze() {
                 <a href="/#skills" className="text-sm text-muted underline underline-offset-4 hover:text-text">
                     Guarda i progetti
                 </a>
-                <p className="text-xs text-muted sm:ml-auto">Ultimo aggiornamento: {profile.skillsUpdatedAt}</p>
+                <a href="/#experience" className="text-sm text-muted underline underline-offset-4 hover:text-text">
+                    Il mio percorso
+                </a>
+                <a href={contact.cv} className="text-sm text-muted underline underline-offset-4 hover:text-text">
+                    Scarica il CV (PDF)
+                </a>
+                <p className="text-xs text-muted sm:ml-auto">
+                    Ultimo aggiornamento: <time dateTime={profile.skillsUpdatedIso}>{profile.skillsUpdatedAt}</time>
+                </p>
             </div>
         </motion.main>
     );
