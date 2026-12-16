@@ -40,7 +40,7 @@ Diploma in informatica: programmazione (Java, C++, PHP, JavaScript), database SQ
 
 Pagina completa: https://www.simonepenza.cloud/competenze
 
-- Sviluppo web (al lavoro): PHP, JavaScript, TypeScript, HTML e CSS, React, Next.js, Vite, Node.js, Express, Tailwind CSS, PWA, Docker; deploy su Vercel, server aziendale e VPS, hosting condiviso. Ho progettato e scritto da zero il CRM interno di Greenchemicals.
+- Sviluppo web (al lavoro): PHP, JavaScript, TypeScript, HTML e CSS, React, Next.js, Vite, Node.js, Express, Tailwind CSS, Docker; deploy su Vercel, server aziendale e VPS, hosting condiviso. Ho progettato e scritto da zero il CRM interno di Greenchemicals.
 - Database: SQL Server (progettazione tabelle, backup e manutenzione, integrazione con il gestionale) e MySQL al lavoro; PostgreSQL e Supabase nei progetti personali.
 - Microsoft 365: utenti e licenze, Exchange Online, Teams, SharePoint, OneDrive, Entra ID, Intune e MFA.
 - Sistemi e reti: Windows 10 e 11, router, firewall e cablaggio, VPN (WireGuard, OpenVPN), Hyper-V e VMware, NAS Synology e QNAP, stampanti di rete; Linux di base.

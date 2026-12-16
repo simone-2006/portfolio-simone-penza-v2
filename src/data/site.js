@@ -304,7 +304,6 @@ export const skillAreas = [
             { name: "TypeScript, React, Next.js e Vite", level: "produzione" },
             { name: "Node.js ed Express", level: "produzione" },
             { name: "Tailwind CSS", level: "produzione" },
-            { name: "PWA", level: "produzione", detail: "Applicazioni installabili, come Family Plan." },
             { name: "Integrazione di API esterne", level: "produzione" },
             {
                 name: "Deploy",
