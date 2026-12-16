@@ -8,11 +8,15 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "../../hooks/theme";
 
 
-export default function Navbar({ hideSections = false, onHome }) {
+/** Pagine vere (non sezioni della home), inserite nel menu dopo la sezione indicata. */
+const pageLinks = [{ id: "competenze", title: "Competenze", href: "/competenze", after: "skills" }];
+
+export default function Navbar({ hideSections = false, onHome, currentPage = null, sectionHrefPrefix = "" }) {
     const { theme, toggleTheme } = useTheme();
     const navbarElements = useContext(pagesContext);
     const mobileNavId = useId();
     const [activeId, setActiveId] = useState(() => {
+        if (currentPage) return currentPage;
         const hash = window.location.hash.slice(1);
         if (!hash || hash === "privacy" || hash === "accessibilita") return navbarElements[0].id;
         return hash;
@@ -192,6 +196,8 @@ export default function Navbar({ hideSections = false, onHome }) {
     }, [navbarElements]);
 
     useEffect(() => {
+        // Su una pagina vera (es. /competenze) le ancore sono interne alla pagina: niente scroll della home.
+        if (currentPage) return;
         const onPopState = () => {
             const id = window.location.hash.slice(1);
             if (id === "privacy" || id === "accessibilita") return;
@@ -200,7 +206,12 @@ export default function Navbar({ hideSections = false, onHome }) {
 
         window.addEventListener("popstate", onPopState);
         return () => window.removeEventListener("popstate", onPopState);
-    }, [navbarElements, scrollToSection]);
+    }, [currentPage, navbarElements, scrollToSection]);
+
+    const menuItems = navbarElements.flatMap((item) => [
+        { ...item, href: `${sectionHrefPrefix}#${item.id}`, onClick: () => scrollToSection(item.id) },
+        ...pageLinks.filter((link) => link.after === item.id),
+    ]);
 
     return (
         <nav
@@ -208,7 +219,7 @@ export default function Navbar({ hideSections = false, onHome }) {
             aria-label="Navigazione principale"
             className={`page-gutter sticky top-0 z-50 flex items-center justify-between border-b border-accent py-3 backdrop-blur-sm sm:py-5 ${menuOpen ? "bg-primary" : "bg-primary/80"}`}
         >
-            <motion.a href="#about"
+            <motion.a href={`${sectionHrefPrefix}#about`}
                 aria-label="Simone Penza, torna all'inizio"
                 className="-my-1 inline-flex items-center py-1 text-text"
                 initial={{ opacity: 0, y: 10 }}
@@ -223,14 +234,14 @@ export default function Navbar({ hideSections = false, onHome }) {
             </motion.a>
             <div className="flex items-center gap-4">
                 <div className="hidden lg:flex items-center gap-5">
-                    {navbarElements.map((navbarElement) => (
+                    {menuItems.map((item) => (
                         <NavbarButton
-                            key={navbarElement.id}
-                            href={`#${navbarElement.id}`}
-                            active={activeId === navbarElement.id}
-                            onClick={() => scrollToSection(navbarElement.id)}
+                            key={item.id}
+                            href={item.href}
+                            active={activeId === item.id}
+                            onClick={item.onClick}
                         >
-                            {navbarElement.title}
+                            {item.title}
                         </NavbarButton>
                     ))}
                 </div>
@@ -265,15 +276,15 @@ export default function Navbar({ hideSections = false, onHome }) {
                     aria-label="Menu di navigazione"
                     className="absolute left-0 right-0 top-full z-50 flex max-h-[min(70vh,calc(100dvh-var(--header-height)))] flex-col gap-1 overflow-y-auto border-b border-accent bg-primary px-4 py-3 shadow-sm lg:hidden"
                 >
-                    {navbarElements.map((navbarElement) => (
+                    {menuItems.map((item) => (
                         <NavbarButton
-                            key={navbarElement.id}
-                            href={`#${navbarElement.id}`}
-                            active={activeId === navbarElement.id}
+                            key={item.id}
+                            href={item.href}
+                            active={activeId === item.id}
                             className="w-fit py-2"
-                            onClick={() => scrollToSection(navbarElement.id)}
+                            onClick={item.onClick}
                         >
-                            {navbarElement.title}
+                            {item.title}
                         </NavbarButton>
                     ))}
                 </div>

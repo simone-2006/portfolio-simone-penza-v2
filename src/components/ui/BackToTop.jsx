@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUp } from "lucide-react";
 
-export default function BackToTop() {
+export default function BackToTop({ targetId = "about" }) {
     const reduceMotion = useReducedMotion();
     const [visible, setVisible] = useState(false);
 
@@ -21,12 +21,12 @@ export default function BackToTop() {
     }, []);
 
     const scrollToAbout = () => {
-        const about = document.getElementById("about");
+        const about = document.getElementById(targetId);
         if (!about) return;
 
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (window.location.hash !== "#about") {
-            history.pushState(null, "", "#about");
+        if (window.location.hash !== `#${targetId}`) {
+            history.pushState(null, "", `#${targetId}`);
         }
         about.scrollIntoView({
             behavior: reduceMotion ? "auto" : "smooth",

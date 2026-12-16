@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/competenze", "destination": "/competenze/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -25,6 +28,13 @@
       "source": "/llms.txt",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/competenze.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=86400" }
       ]
     },
