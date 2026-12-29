@@ -1,6 +1,6 @@
 // SEO e GEO delle pagine interne (/progetti, /competenze, /percorso, /contatti, /privacy, /accessibilita):
 // <head>, JSON-LD e testo statico generati da src/data/site.js. La home (index.html) è scritta a mano.
-import { contact, experiences, legalPages, pages, profile, projects, siteMeta } from "../src/data/site.js";
+import { contact, djSite, experiences, legalPages, pages, profile, projects, siteMeta } from "../src/data/site.js";
 import * as competenze from "./competenze-seo.mjs";
 
 const base = siteMeta.url;
@@ -251,6 +251,7 @@ export function staticNav() {
     return `<nav aria-label="Pagine del sito">
           <ul>
 ${allPages.map((p) => `            <li><a href="${p.href}">${esc(p.title)}</a></li>`).join("\n")}
+            <li><a href="${djSite.url}">${esc(djSite.title)}</a>: ${esc(djSite.description)}</li>
             <li><a href="/llms.txt">llms.txt</a></li>
             <li><a href="/index.md">Versione Markdown</a></li>
           </ul>

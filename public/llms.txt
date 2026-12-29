@@ -2,21 +2,22 @@
 
 > Sono un tecnico IT e sviluppatore web a Lissone (Monza e Brianza, Italia). Sviluppo applicazioni web e database SQL.
 
-Ultimo aggiornamento: 2026-12-16
+Ultimo aggiornamento: 2026-12-29
 
 Lavoro come tecnico informatico e siti web presso Infopad S.r.l. (Milano). Esperienza precedente: tecnico IT e sviluppatore web presso Greenchemicals SRL (Desio, MB) e sviluppatore web presso Voome SRL (Brugherio, MB). Formazione: diploma in informatica all'ITIS Pino Hensemberger (Monza).
 
 ## Link in evidenza
 
-- [Profilo completo](https://www.simonepenza.cloud/index.md): profilo in markdown (ruolo, esperienza, progetti, stack)
-- [Home](https://www.simonepenza.cloud/): il mio portfolio web
-- [Foto](https://www.simonepenza.cloud/simone-penza.jpg): la mia foto ufficiale (ritratto)
-- [Chi sono](https://www.simonepenza.cloud/): presentazione e sede a Lissone (MB)
-- [Progetti](https://www.simonepenza.cloud/progetti): indice dei progetti personali, con demo e codice
-- [Competenze](https://www.simonepenza.cloud/competenze): competenze per area, con il livello e dove le ho usate
-- [Competenze in Markdown](https://www.simonepenza.cloud/competenze.md): la stessa pagina in markdown
-- [Percorso](https://www.simonepenza.cloud/percorso): lavoro e formazione
-- [Contatti e CV](https://www.simonepenza.cloud/contatti): email, telefono e curriculum PDF
+- [Profilo completo](https://www.simonepenza.com/index.md): profilo in markdown (ruolo, esperienza, progetti, stack)
+- [Home](https://www.simonepenza.com/): il mio portfolio web
+- [Foto](https://www.simonepenza.com/simone-penza.jpg): la mia foto ufficiale (ritratto)
+- [Chi sono](https://www.simonepenza.com/): presentazione e sede a Lissone (MB)
+- [Progetti](https://www.simonepenza.com/progetti): indice dei progetti personali, con demo e codice
+- [Competenze](https://www.simonepenza.com/competenze): competenze per area, con il livello e dove le ho usate
+- [Competenze in Markdown](https://www.simonepenza.com/competenze.md): la stessa pagina in markdown
+- [Percorso](https://www.simonepenza.com/percorso): lavoro e formazione
+- [Contatti e CV](https://www.simonepenza.com/contatti): email, telefono e curriculum PDF
+- [Simone Penza DJ](https://dj.simonepenza.com/): il mio sito da DJ, in Brianza e a Milano per compleanni ed eventi
 
 ## Contatti
 
@@ -24,11 +25,11 @@ Lavoro come tecnico informatico e siti web presso Infopad S.r.l. (Milano). Esper
 - [Telefono](tel:+393701364070): +39 370 136 4070
 - [LinkedIn](https://www.linkedin.com/in/simonepenza/): profilo professionale
 - [GitHub](https://github.com/simone-2006): codice e repository
-- [Privacy](https://www.simonepenza.cloud/privacy): informativa privacy e cookie
-- [Accessibilità](https://www.simonepenza.cloud/accessibilita): dichiarazione di accessibilità
+- [Privacy](https://www.simonepenza.com/privacy): informativa privacy e cookie
+- [Accessibilità](https://www.simonepenza.com/accessibilita): dichiarazione di accessibilità
 
 ## Optional
 
-- [Curriculum PDF](https://www.simonepenza.cloud/CV_penza_simone.pdf): CV scaricabile
-- [Sitemap](https://www.simonepenza.cloud/sitemap.xml): elenco pagine indicizzabili
-- [robots.txt](https://www.simonepenza.cloud/robots.txt): regole di crawling
+- [Curriculum PDF](https://www.simonepenza.com/CV_penza_simone.pdf): CV scaricabile
+- [Sitemap](https://www.simonepenza.com/sitemap.xml): elenco pagine indicizzabili
+- [robots.txt](https://www.simonepenza.com/robots.txt): regole di crawling

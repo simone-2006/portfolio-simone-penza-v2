@@ -1,7 +1,7 @@
 import { FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
 
 export const siteMeta = {
-    url: "https://www.simonepenza.cloud",
+    url: "https://www.simonepenza.com",
     title: "Simone Penza — Tecnico IT e sviluppatore web a Lissone (MB)",
     description:
         "Sono Simone Penza, tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di applicazioni web e database SQL.",
@@ -62,6 +62,13 @@ export const legalPages = [
     { id: "accessibilita", page: "accessibilita", title: "Accessibilità", href: "/accessibilita" },
 ];
 
+/** Sito da DJ, separato da questo: scheda in home, footer e testo statico. */
+export const djSite = {
+    title: "Simone Penza DJ",
+    url: "https://dj.simonepenza.com",
+    description: "DJ in Brianza e a Milano per i tuoi compleanni ed eventi.",
+};
+
 /** Vecchi indirizzi con # (sito a pagina unica) verso le pagine nuove. */
 export const legacyHashes = {
     about: "/",
@@ -83,7 +90,7 @@ export const profile = {
         "Sono un tecnico IT e sviluppatore web a Lissone (MB). Mi occupo di applicazioni web e database SQL.",
     bio: "Lavoro su applicazioni web e CRM interni, database SQL, postazioni di lavoro, Microsoft 365, reti e manutenzione infrastruttura. Ho sede a Lissone; esperienza recente a Milano, Desio e Brugherio.",
     languages: ["Italiano", "Inglese"],
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-29",
     skillsUpdatedAt: "16 dicembre 2026",
     skillsUpdatedIso: "2026-12-16",
 };
@@ -265,10 +272,9 @@ export const projects = [
         index: "08",
         title: "Contacts Simone",
         blurb: "Ho creato una pagina contatti collegata a un QR code, da aprire al volo.",
-        status: "Online",
+        status: "Archiviato",
         stack: "HTML · CSS · QR code",
         github: "https://github.com/simone-2006/contacts-simone",
-        live: "https://contacts.simonepenza.cloud",
     },
     {
         id: "ticketing-easy",

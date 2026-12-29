@@ -257,7 +257,6 @@ check("live-links", async ({ open, assert }) => {
         "react-task": "https://reacttaskdemo.simonepenza.cloud/",
         flowmoney: "https://flowmoneydemo.simonepenza.cloud/",
         dropeasy: "https://dropeasy.vercel.app/",
-        "contacts-simone": "https://contacts.simonepenza.cloud/",
     };
     const siteLink = () =>
         page.$$eval("aside[data-project-preview] a", (as) =>
@@ -269,13 +268,13 @@ check("live-links", async ({ open, assert }) => {
         assert(links.length === 1 && links[0][0] === url, `${id}: ${JSON.stringify(links)}`);
         assert(links[0][1] === "_blank" && links[0][2].includes("noopener"), `${id}: target/rel`);
     }
-    for (const id of ["nms26", "nexo-erp"]) {
+    for (const id of ["nms26", "nexo-erp", "contacts-simone"]) {
         await page.hover(`#skills li[data-project="${id}"] button`);
         assert((await siteLink()).length === 0, `${id} non dovrebbe avere il link al sito`);
     }
     const mobile = await open("/progetti", { width: 375 });
-    await mobile.click('#skills li[data-project="contacts-simone"] button');
-    const m = await mobile.$$eval('#skills li[data-project="contacts-simone"] a', (as) => as.map((a) => a.textContent.trim()));
+    await mobile.click('#skills li[data-project="flowmoney"] button');
+    const m = await mobile.$$eval('#skills li[data-project="flowmoney"] a', (as) => as.map((a) => a.textContent.trim()));
     assert(m.some((t) => t.startsWith("Apri il sito")), `mobile: ${m}`);
 });
 
@@ -307,19 +306,32 @@ check("photo", async ({ open, assert }) => {
 check("photo-seo", async ({ open, assert }) => {
     const page = await open("/");
     const og = await page.getAttribute('meta[property="og:image"]', "content");
-    assert(og === "https://www.simonepenza.cloud/og-simone-penza.jpg", `og:image ${og}`);
+    assert(og === "https://www.simonepenza.com/og-simone-penza.jpg", `og:image ${og}`);
     const tw = await page.getAttribute('meta[name="twitter:image"]', "content");
     assert(tw === og, `twitter:image ${tw}`);
     const graph = JSON.parse(await page.$eval('script[type="application/ld+json"]', (el) => el.textContent))["@graph"];
     const person = graph.find((n) => n["@type"] === "Person");
     const photo = graph.find((n) => n["@id"] === person.image?.["@id"]);
-    assert(photo?.contentUrl === "https://www.simonepenza.cloud/simone-penza.jpg", `Person.image ${JSON.stringify(person.image)}`);
+    assert(photo?.contentUrl === "https://www.simonepenza.com/simone-penza.jpg", `Person.image ${JSON.stringify(person.image)}`);
     for (const path of ["/simone-penza.jpg", "/og-simone-penza.jpg"]) {
         const res = await page.request.get(new URL(path, page.url()).href);
         assert(res.ok() && res.headers()["content-type"].startsWith("image/jpeg"), `${path} ${res.status()}`);
     }
     const sitemap = await (await page.request.get(new URL("/sitemap.xml", page.url()).href)).text();
-    assert(sitemap.includes("<image:loc>https://www.simonepenza.cloud/simone-penza.jpg</image:loc>"), "sitemap senza foto");
+    assert(sitemap.includes("<image:loc>https://www.simonepenza.com/simone-penza.jpg</image:loc>"), "sitemap senza foto");
+});
+
+check("dj-link", async ({ open, assert }) => {
+    // Il sito da DJ è collegato in modo visibile dalla home e dal footer di ogni pagina, e nel testo statico.
+    const DJ = "https://dj.simonepenza.com";
+    for (const path of ["/", "/progetti", "/competenze", "/contatti"]) {
+        const html = await (await fetch(BASE + path)).text();
+        assert(html.includes(`href="${DJ}"`), `${path}: testo statico senza link al sito da DJ`);
+        assert(!html.includes("www.simonepenza.cloud"), `${path}: vecchio dominio ancora presente`);
+        const page = await open(path);
+        assert(await page.isVisible(`footer a[href="${DJ}"]`), `${path}: footer senza link al sito da DJ`);
+        if (path === "/") assert(await page.isVisible(`a[data-explore="dj"][href="${DJ}"]`), "home senza scheda DJ");
+    }
 });
 
 check("default-light", async ({ open, assert }) => {
@@ -426,7 +438,7 @@ check("competenze-seo", async ({ assert }) => {
     assert(title.includes("Simone Penza") && title.length <= 60, `title: ${title} (${title.length})`);
     const desc = html.match(/name="description"\s+content="([^"]*)"/)?.[1] ?? "";
     assert(desc.length >= 120 && desc.length <= 160 && desc.includes("Lissone"), `description (${desc.length})`);
-    for (const geo of ['name="geo.region" content="IT-MB"', 'name="geo.placename" content="Lissone"', 'rel="canonical" href="https://www.simonepenza.cloud/competenze"']) {
+    for (const geo of ['name="geo.region" content="IT-MB"', 'name="geo.placename" content="Lissone"', 'rel="canonical" href="https://www.simonepenza.com/competenze"']) {
         assert(html.includes(geo), `manca ${geo}`);
     }
     assert(!html.includes("competenze:static") && !html.includes("competenze:jsonld"), "segnaposto non sostituiti");
@@ -474,7 +486,7 @@ check("pages", async ({ open, assert }) => {
         titles.add(title);
         descriptions.add(desc);
         const canonical = html.match(/rel="canonical" href="([^"]*)"/)?.[1];
-        assert(canonical === `https://www.simonepenza.cloud${path}`, `${path}: canonical ${canonical}`);
+        assert(canonical === `https://www.simonepenza.com${path}`, `${path}: canonical ${canonical}`);
         for (const geo of ['name="geo.region" content="IT-MB"', 'name="geo.placename" content="Lissone"', 'name="ICBM"']) {
             assert(html.includes(geo), `${path}: manca ${geo}`);
         }
@@ -506,9 +518,9 @@ check("pages", async ({ open, assert }) => {
 
     const home = await open("/");
     const explore = await home.$$eval("[data-explore]", (as) => as.map((a) => a.getAttribute("href")));
-    assert(JSON.stringify(explore) === JSON.stringify(["/progetti", "/competenze", "/percorso", "/contatti"]), `home: ${explore}`);
+    assert(JSON.stringify(explore) === JSON.stringify(["/progetti", "/competenze", "/percorso", "/contatti", "https://dj.simonepenza.com"]), `home: ${explore}`);
     const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
-    for (const [path] of all) assert(sitemap.includes(`<loc>https://www.simonepenza.cloud${path}</loc>`), `sitemap senza ${path}`);
+    for (const [path] of all) assert(sitemap.includes(`<loc>https://www.simonepenza.com${path}</loc>`), `sitemap senza ${path}`);
 });
 
 check("competenze-overflow", async ({ open, assert }) => {

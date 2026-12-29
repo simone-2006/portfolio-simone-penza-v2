@@ -1,10 +1,10 @@
 # Simone Penza — Tecnico IT e sviluppatore web a Lissone (MB)
 
-![Simone Penza](https://www.simonepenza.cloud/simone-penza.jpg)
+![Simone Penza](https://www.simonepenza.com/simone-penza.jpg)
 
 **Risposta breve:** Sono un tecnico IT e sviluppatore web con sede a Lissone (Monza e Brianza, Italia). Mi occupo di applicazioni web e database SQL.
 
-Ultimo aggiornamento: 2026-12-16
+Ultimo aggiornamento: 2026-12-29
 
 ## Cosa faccio
 
@@ -38,7 +38,7 @@ Diploma in informatica: programmazione (Java, C++, PHP, JavaScript), database SQ
 
 ## Competenze
 
-Pagina completa: https://www.simonepenza.cloud/competenze (in markdown: https://www.simonepenza.cloud/competenze.md)
+Pagina completa: https://www.simonepenza.com/competenze (in markdown: https://www.simonepenza.com/competenze.md)
 
 - Sviluppo web (al lavoro): PHP, JavaScript, TypeScript, HTML e CSS, React, Next.js, Vite, Node.js, Express, Tailwind CSS, Docker; deploy su Vercel, server aziendale e VPS, hosting condiviso. Ho progettato e scritto da zero il CRM interno di Greenchemicals.
 - Database: SQL Server (progettazione tabelle, backup e manutenzione, integrazione con il gestionale) e MySQL al lavoro; PostgreSQL e Supabase nei progetti personali.
@@ -63,18 +63,19 @@ Pagina completa: https://www.simonepenza.cloud/competenze (in markdown: https://
 
 ## Contatti
 
-- Sito: https://www.simonepenza.cloud/
+- Sito: https://www.simonepenza.com/
 - Email: simone.penza06@gmail.com
 - Telefono: +39 370 136 4070
+- Sito da DJ: https://dj.simonepenza.com/
 - LinkedIn: https://www.linkedin.com/in/simonepenza/
 - GitHub: https://github.com/simone-2006
-- CV: https://www.simonepenza.cloud/CV_penza_simone.pdf
-- Progetti: https://www.simonepenza.cloud/progetti
-- Competenze: https://www.simonepenza.cloud/competenze
-- Percorso: https://www.simonepenza.cloud/percorso
-- Contatti: https://www.simonepenza.cloud/contatti
-- Privacy: https://www.simonepenza.cloud/privacy
-- Accessibilità: https://www.simonepenza.cloud/accessibilita
+- CV: https://www.simonepenza.com/CV_penza_simone.pdf
+- Progetti: https://www.simonepenza.com/progetti
+- Competenze: https://www.simonepenza.com/competenze
+- Percorso: https://www.simonepenza.com/percorso
+- Contatti: https://www.simonepenza.com/contatti
+- Privacy: https://www.simonepenza.com/privacy
+- Accessibilità: https://www.simonepenza.com/accessibilita
 
 ## Domande frequenti
 
