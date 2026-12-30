@@ -1,7 +1,7 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { djSite, pages } from "../../data/site";
+import { ArrowRight } from "lucide-react";
+import { pages } from "../../data/site";
 
-/** Home: collegamenti alle altre pagine del sito e, in fondo, al sito da DJ. */
+/** Home: collegamenti alle altre pagine del sito. */
 export default function Explore() {
     return (
         <section aria-labelledby="explore-heading" className="page-section pt-0">
@@ -30,28 +30,6 @@ export default function Explore() {
                             </a>
                         </li>
                     ))}
-                <li className="sm:col-span-2">
-                    <a
-                        href={djSite.url}
-                        data-explore="dj"
-                        target="_blank"
-                        rel="noopener"
-                        className="group flex h-full items-start justify-between gap-4 rounded border border-border-color bg-surface p-5 transition-colors hover:border-accent-secondary"
-                    >
-                        <span className="space-y-1">
-                            <span className="block font-serif text-2xl text-text">{djSite.title}</span>
-                            <span className="block text-sm text-muted">
-                                {djSite.description}
-                                <span className="sr-only"> (si apre in una nuova scheda)</span>
-                            </span>
-                        </span>
-                        <ArrowUpRight
-                            size={18}
-                            aria-hidden="true"
-                            className="mt-2 shrink-0 text-muted transition-colors group-hover:text-text"
-                        />
-                    </a>
-                </li>
             </ul>
         </section>
     );

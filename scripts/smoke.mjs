@@ -322,15 +322,14 @@ check("photo-seo", async ({ open, assert }) => {
 });
 
 check("dj-link", async ({ open, assert }) => {
-    // Il sito da DJ è collegato in modo visibile dalla home e dal footer di ogni pagina, e nel testo statico.
+    // Il sito da DJ non è visibile nelle pagine: resta solo nel testo statico, per crawler e AI.
     const DJ = "https://dj.simonepenza.com";
     for (const path of ["/", "/progetti", "/competenze", "/contatti"]) {
         const html = await (await fetch(BASE + path)).text();
         assert(html.includes(`href="${DJ}"`), `${path}: testo statico senza link al sito da DJ`);
         assert(!html.includes("www.simonepenza.cloud"), `${path}: vecchio dominio ancora presente`);
         const page = await open(path);
-        assert(await page.isVisible(`footer a[href="${DJ}"]`), `${path}: footer senza link al sito da DJ`);
-        if (path === "/") assert(await page.isVisible(`a[data-explore="dj"][href="${DJ}"]`), "home senza scheda DJ");
+        assert((await page.$$(`a[href^="${DJ}"]`)).length === 0, `${path}: link al sito da DJ ancora visibile`);
     }
 });
 
@@ -518,7 +517,7 @@ check("pages", async ({ open, assert }) => {
 
     const home = await open("/");
     const explore = await home.$$eval("[data-explore]", (as) => as.map((a) => a.getAttribute("href")));
-    assert(JSON.stringify(explore) === JSON.stringify(["/progetti", "/competenze", "/percorso", "/contatti", "https://dj.simonepenza.com"]), `home: ${explore}`);
+    assert(JSON.stringify(explore) === JSON.stringify(["/progetti", "/competenze", "/percorso", "/contatti"]), `home: ${explore}`);
     const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
     for (const [path] of all) assert(sitemap.includes(`<loc>https://www.simonepenza.com${path}</loc>`), `sitemap senza ${path}`);
 });

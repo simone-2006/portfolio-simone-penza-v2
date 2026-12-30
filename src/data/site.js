@@ -62,7 +62,7 @@ export const legalPages = [
     { id: "accessibilita", page: "accessibilita", title: "Accessibilità", href: "/accessibilita" },
 ];
 
-/** Sito da DJ, separato da questo: scheda in home, footer e testo statico. */
+/** Sito da DJ, separato da questo: nessun link visibile, resta solo nel testo statico per crawler e AI. */
 export const djSite = {
     title: "Simone Penza DJ",
     url: "https://dj.simonepenza.com",
